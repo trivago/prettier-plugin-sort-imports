@@ -1,0 +1,43 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`imports.js - yuku-verify > imports.js 1`] = `
+import z from 'z';
+import threeLevelRelativePath from '../../../threeLevelRelativePath';
+import sameLevelRelativePath from './sameLevelRelativePath';
+import { b, a } from 'third-party';
+import oneLevelRelativePath from '../oneLevelRelativePath';
+import otherthing from '@core/otherthing';
+import abc from '@core/abc';
+import component from '@ui/hello';
+import something from '@server/something';
+
+export { z, threeLevelRelativePath, sameLevelRelativePath, a, b, oneLevelRelativePath, otherthing, abc, component, something };
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import { a, b } from "third-party";
+import z from "z";
+
+import abc from "@core/abc";
+import otherthing from "@core/otherthing";
+
+import something from "@server/something";
+
+import component from "@ui/hello";
+
+import threeLevelRelativePath from "../../../threeLevelRelativePath";
+import oneLevelRelativePath from "../oneLevelRelativePath";
+import sameLevelRelativePath from "./sameLevelRelativePath";
+
+export {
+    z,
+    threeLevelRelativePath,
+    sameLevelRelativePath,
+    a,
+    b,
+    oneLevelRelativePath,
+    otherthing,
+    abc,
+    component,
+    something,
+};
+
+`;

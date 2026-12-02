@@ -387,6 +387,13 @@
     "@jridgewell/resolve-uri" "^3.1.0"
     "@jridgewell/sourcemap-codec" "^1.4.14"
 
+"@prettier/plugin-yuku@^0.0.3":
+  version "0.0.3"
+  resolved "https://registry.yarnpkg.com/@prettier/plugin-yuku/-/plugin-yuku-0.0.3.tgz#8c24aed5e81e5ce4891a4ecfd4e01a9e918a4b0c"
+  integrity sha512-ViS5pgw2r19SMhniU83o9Eby+3cy7YfOfyEvfihT0OqB/GrlHJVBTK3U5bfasJ+tWxvZs8gnpbUGjni3cL57xQ==
+  dependencies:
+    yuku "0.28.0"
+
 "@rollup/rollup-android-arm-eabi@4.68.3":
   version "4.68.3"
   resolved "https://registry.npmjs.org/@rollup/rollup-android-arm-eabi/-/rollup-android-arm-eabi-4.68.3.tgz#260c7a7521f4029200c4c4afd1bbd5dfcdf7f8a5"
@@ -708,6 +715,36 @@
   version "3.5.22"
   resolved "https://registry.yarnpkg.com/@vue/shared/-/shared-3.5.22.tgz#9d56a1644a3becb8af1e34655928b0e288d827f8"
   integrity sha512-F4yc6palwq3TT0u+FYf0Ns4Tfl9GRFURDN2gWG7L1ecIaS/4fCIuFOjMTnCyjsu/OK6vaDKLCrGAa+KvvH+h4w==
+
+"@yuku-toolchain/darwin-arm64@0.28.0":
+  version "0.28.0"
+  resolved "https://registry.yarnpkg.com/@yuku-toolchain/darwin-arm64/-/darwin-arm64-0.28.0.tgz#55f2411667e100dbf498108bfca199ae9e57fe6e"
+  integrity sha512-ub1u+JMRrLcuDMN2VofXS1GMau5Irl/HKj8raDUN6hYihe/Ed7IVpT9ycqs7vWxQx1j4BPyXr+UOV3gVXVFooA==
+
+"@yuku-toolchain/darwin-x64@0.28.0":
+  version "0.28.0"
+  resolved "https://registry.yarnpkg.com/@yuku-toolchain/darwin-x64/-/darwin-x64-0.28.0.tgz#64eba84fdb59291da2995bcfa7e468ed4d7c7c3b"
+  integrity sha512-S3XmN4T7nXBUdBAvIM/7/O1LpNXFg0E/9iaZO4S2fZrlxeYuvOKcgI9y6i0/2ddsWMJvMZ51cuxFTeesvRC41A==
+
+"@yuku-toolchain/linux-arm64@0.28.0":
+  version "0.28.0"
+  resolved "https://registry.yarnpkg.com/@yuku-toolchain/linux-arm64/-/linux-arm64-0.28.0.tgz#e447388767c5797c68b7c1015b2c7561c61106d5"
+  integrity sha512-kIK5JcpiGGBFZlLKuvjVmzqOmnCYSFXa1P8Vl+gZN6B+3G/1rTusBJqyMjKMNuXyMb+AYac6roGRpbcGH/LFUw==
+
+"@yuku-toolchain/linux-x64@0.28.0":
+  version "0.28.0"
+  resolved "https://registry.yarnpkg.com/@yuku-toolchain/linux-x64/-/linux-x64-0.28.0.tgz#930a345b1c86ea5643b9e02d0ef30eb68735643c"
+  integrity sha512-yCz0KECLdtk8G7VCwzYlC0xi70W29oB65oRUW7MA+lvaNEHkhK+ZLZzCveVkl3BVpLpkyBrznODX8UdbVBmpCg==
+
+"@yuku-toolchain/win32-arm64@0.28.0":
+  version "0.28.0"
+  resolved "https://registry.yarnpkg.com/@yuku-toolchain/win32-arm64/-/win32-arm64-0.28.0.tgz#f86a1bf9f9123c0577d35f56d919efe9daa74de0"
+  integrity sha512-d6M/3YJ/vJNQP32Yw/58KaVtp1D9nmP4C3C8HSTdhjiVTSmVQ4UX0+QT/iftH4G7VLGVZeI8wo5QhLF4rC2jgw==
+
+"@yuku-toolchain/win32-x64@0.28.0":
+  version "0.28.0"
+  resolved "https://registry.yarnpkg.com/@yuku-toolchain/win32-x64/-/win32-x64-0.28.0.tgz#079fc6e102a3780a8674e2cd897c7e607d53de53"
+  integrity sha512-aJ4h8oy9jYtfjh5hXXuIBrDvnkXfPUlKhxFumAArkK9TrnDAXo3Ixk3/S6xmjnPkkqobS7NyDLcSC/HZb2gjOg==
 
 acorn@^8.18.0:
   version "8.19.0"
@@ -1197,6 +1234,18 @@ yallist@^3.0.2:
   version "3.1.1"
   resolved "https://registry.yarnpkg.com/yallist/-/yallist-3.1.1.tgz#dbb7daf9bfd8bac9ab45ebf602b8cbad0d5d08fd"
   integrity sha512-a4UGQaWPH59mOXUYnAG2ewncQS4i4F43Tv3JoAM+s2VDAmS9NsK8GpDMLrCHPksFT7h3K6TOoUNn2pb7RoXx4g==
+
+yuku@0.28.0:
+  version "0.28.0"
+  resolved "https://registry.yarnpkg.com/yuku/-/yuku-0.28.0.tgz#4eea9413568372d81bc8059d929a97d19eafdea0"
+  integrity sha512-vzuml0lBwq8gYUujhLZn9AZwgPG1yPF1081ceOkTnEIM9bwgRnFUGAW5x2hTLC+qGI/iqu9PLs5Jko6rUn7YDA==
+  optionalDependencies:
+    "@yuku-toolchain/darwin-arm64" "0.28.0"
+    "@yuku-toolchain/darwin-x64" "0.28.0"
+    "@yuku-toolchain/linux-arm64" "0.28.0"
+    "@yuku-toolchain/linux-x64" "0.28.0"
+    "@yuku-toolchain/win32-arm64" "0.28.0"
+    "@yuku-toolchain/win32-x64" "0.28.0"
 
 zimmerframe@^1.1.2:
   version "1.1.4"
