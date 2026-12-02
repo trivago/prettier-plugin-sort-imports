@@ -10,9 +10,11 @@ import { sveltePreprocessor } from './preprocessors/svelte-preprocessor.js';
 import { vuePreprocessor } from './preprocessors/vue-preprocessor.js';
 import { createEmberParsers } from './utils/create-ember-parsers.js';
 import { createSvelteParsers } from './utils/create-svelte-parsers.js';
+import { createYukuParsers } from './utils/create-yuku-parsers.js';
 
 const emberParsers = await createEmberParsers();
 const svelteParsers = await createSvelteParsers();
+const yukuParsers = await createYukuParsers();
 
 const options: Options = {
     importOrderExclude: {
@@ -126,6 +128,18 @@ export default {
                   'ember-template-tag': {
                       ...emberParsers.parsers['ember-template-tag'],
                       preprocess: emberPreprocessor,
+                  },
+              }
+            : {}),
+        ...(yukuParsers.parsers
+            ? {
+                  yuku: {
+                      ...yukuParsers.parsers.yuku,
+                      preprocess: defaultPreprocessor,
+                  },
+                  'yuku-ts': {
+                      ...yukuParsers.parsers['yuku-ts'],
+                      preprocess: defaultPreprocessor,
                   },
               }
             : {}),

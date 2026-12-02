@@ -304,16 +304,17 @@ Having some trouble or an issue ? You can check [FAQ / Troubleshooting section](
 
 ### Compatibility
 
-| Framework              | Supported                | Note                                             |
-| ---------------------- | ------------------------ | ------------------------------------------------ |
-| JS with ES Modules     | ✅ Everything            | -                                                |
-| NodeJS with ES Modules | ✅ Everything            | -                                                |
-| Angular                | ✅ Everything            | Supported through `importOrderParserPlugins` API |
-| Ember                  | ✅ Everything            | `prettier-plugin-ember-template-tag` is required |
-| React                  | ✅ Everything            | -                                                |
-| Solid                  | ✅ Everything            | -                                                |
-| Svelte                 | ✅ Everything            | `prettier-plugin-svelte` is required             |
-| Vue                    | ✅ Everything            | `@vue/compiler-sfc` is required                  |
+| Framework              | Supported                | Note                                                                                               |
+| ---------------------- | ------------------------ | -------------------------------------------------------------------------------------------------- |
+| JS with ES Modules     | ✅ Everything            | -                                                                                                  |
+| NodeJS with ES Modules | ✅ Everything            | -                                                                                                  |
+| Angular                | ✅ Everything            | Supported through `importOrderParserPlugins` API                                                   |
+| Ember                  | ✅ Everything            | `prettier-plugin-ember-template-tag` is required                                                   |
+| React                  | ✅ Everything            | -                                                                                                  |
+| Solid                  | ✅ Everything            | -                                                                                                  |
+| Svelte                 | ✅ Everything            | `prettier-plugin-svelte` is required                                                               |
+| Vue                    | ✅ Everything            | `@vue/compiler-sfc` is required                                                                    |
+| Yuku                   | ✅ Everything            | `@prettier/plugin-yuku` is required (list this plugin after `@prettier/plugin-yuku` in `plugins`)  |
 
 
 ### Used by
