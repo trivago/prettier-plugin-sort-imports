@@ -1,34 +1,22 @@
 import { ParseResult } from '@babel/parser';
-import traverseModule, { NodePath } from '@babel/traverse';
-import { Directive, File, ImportDeclaration, Program } from '@babel/types';
+import { File, ImportDeclaration } from '@babel/types';
 
-const traverse = (traverseModule as any).default || traverseModule;
-
+/**
+ * Returns the import declarations to sort and where to inject them.
+ *
+ * Only the top level of the program is read. An import anywhere else is left
+ * where it is: inside a `declare module` it belongs to that module, and inside
+ * a block it is invalid code the parser recovered from.
+ */
 export function extractASTNodes(ast: ParseResult<File>) {
-    const importNodes: ImportDeclaration[] = [];
-    let injectIdx = 0;
-    traverse(ast, {
-        Program(path: NodePath<Program>) {
-            /**
-             * Imports will be injected before the first node of the body and
-             * its comments, skipping InterpreterDirective and Directive nodes.
-             * If the body is empty, default to 0, there will be no imports to
-             * inject anyway.
-             */
-            for (const node of path.node.body) {
-                injectIdx = node.leadingComments?.[0]?.start ?? node.start ?? 0;
-                break;
-            }
-        },
-
-        ImportDeclaration(path: NodePath<ImportDeclaration>) {
-            const tsModuleParent = path.findParent((p) =>
-                p.isTSModuleDeclaration(),
-            );
-            if (!tsModuleParent) {
-                importNodes.push(path.node);
-            }
-        },
-    });
+    const { body } = ast.program;
+    const importNodes = body.filter(
+        (node): node is ImportDeclaration => node.type === 'ImportDeclaration',
+    );
+    // Imports are injected before the first node of the body and its
+    // comments, which skips InterpreterDirective and Directive nodes. With an
+    // empty body there are no imports to inject, so 0 is never used.
+    const first = body[0];
+    const injectIdx = first?.leadingComments?.[0]?.start ?? first?.start ?? 0;
     return { importNodes, injectIdx };
 }
