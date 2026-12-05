@@ -14,7 +14,8 @@ public/
 .prettierignore
 prettier.config.js
 jest.config.js
-yarn.lock
+pnpm-lock.yaml
+pnpm-workspace.yaml
 tsconfig.json
 CODE_OF_CONDUCT.md
 CONTRIBUTING.md
