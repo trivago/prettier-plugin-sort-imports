@@ -90,10 +90,7 @@ export function preprocessor(code: string, options: PrettierOptions) {
     } = options;
 
     // Check if the file should be skipped
-    if (
-        filepath &&
-        shouldSkipFile(filepath, (importOrderExclude || []) as string[])
-    ) {
+    if (filepath && shouldSkipFile(filepath, importOrderExclude || [])) {
         return code;
     }
 
