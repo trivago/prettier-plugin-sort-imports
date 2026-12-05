@@ -14,7 +14,7 @@
         "prepare": "pnpm run compile",
         "compile": "tsc",
         "preexample": "pnpm run compile",
-        "example": "prettier --config ./examples/.prettierrc",
+        "example": "prettier --config ./examples/.prettierrc --ignore-path=",
         "test": "vitest run",
         "type-check": "tsc --noEmit",
         "prepublishOnly": "pnpm run compile && pnpm run test",

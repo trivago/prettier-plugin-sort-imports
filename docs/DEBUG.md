@@ -10,7 +10,7 @@ pnpm run example examples/example.ts --config .prettierrc
 ### How to debug the plugin using node `debugger` ?
 You can set a `debugger` anywhere in the code and then use following command:
 ```shell
-pnpm run compile && node --inspect-brk ./node_modules/prettier/bin/prettier.cjs --config .prettierrc --plugin lib/src/index.js examples/example.ts
+pnpm run compile && node --inspect-brk ./node_modules/prettier/bin/prettier.cjs --config .prettierrc --plugin lib/src/index.js --ignore-path= examples/example.ts
 ```
 
 ### How to debug the unit test using `debugger` ?
