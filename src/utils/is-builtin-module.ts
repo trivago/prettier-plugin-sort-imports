@@ -2,7 +2,9 @@ import { builtinModules } from 'module';
 
 /** Every built-in importable path, including those prefixed with `node:`. */
 const BUILTIN_PATHS = new Set(
-    builtinModules.flatMap((m) => (m.startsWith("node:") ? [m] : [m, `node:${m}`])),
+    builtinModules.flatMap((m) =>
+        m.startsWith('node:') ? [m] : [m, `node:${m}`],
+    ),
 );
 
 /**
