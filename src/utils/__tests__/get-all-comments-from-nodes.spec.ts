@@ -3,8 +3,8 @@ import { CommentBlock, CommentLine, ImportDeclaration } from '@babel/types';
 import { expect, test } from 'vitest';
 
 import { getAllCommentsFromNodes } from '../get-all-comments-from-nodes';
-import { getImportNodes } from '../get-import-nodes';
 import { getSortedNodes } from '../get-sorted-nodes';
+import { getImportNodes } from './helpers/get-import-nodes.js';
 
 const getSortedImportNodes = (code: string, options?: ParserOptions) => {
     const importNodes: ImportDeclaration[] = getImportNodes(code, options);

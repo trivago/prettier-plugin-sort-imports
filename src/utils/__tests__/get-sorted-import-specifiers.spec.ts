@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
 
-import { getImportNodes } from '../get-import-nodes';
 import { getSortedImportSpecifiers } from '../get-sorted-import-specifiers';
-import { getSortedNodesModulesNames } from '../get-sorted-nodes-modules-names';
+import { getImportNodes } from './helpers/get-import-nodes.js';
+import { getSortedNodesModulesNames } from './helpers/get-sorted-nodes-modules-names.js';
 
 test('should return correct sorted nodes', () => {
     const code = `import { filter, reduce, eventHandler } from '@server/z';`;

@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
 
 import { getAllCommentsFromNodes } from '../get-all-comments-from-nodes';
-import { getImportNodes } from '../get-import-nodes';
 import { isSortImportsIgnored } from '../is-sort-imports-ignored';
+import { getImportNodes } from './helpers/get-import-nodes.js';
 
 const codeIgnored = `// sort-imports-ignore
 // second comment

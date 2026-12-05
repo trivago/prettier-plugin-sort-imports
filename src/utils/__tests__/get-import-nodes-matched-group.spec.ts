@@ -4,7 +4,7 @@ import {
     compileImportOrder,
     getImportNodesMatchedGroup,
 } from '../get-import-nodes-matched-group.js';
-import { getImportNodes } from '../get-import-nodes.js';
+import { getImportNodes } from './helpers/get-import-nodes.js';
 
 const code = `// first comment
 // second comment
