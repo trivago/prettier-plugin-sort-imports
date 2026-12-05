@@ -21,14 +21,12 @@ export const getSortedNodesGroup = (
 
         if (options.importOrderSortByLength === 'asc')
             return (
-                aLength - bLength ||
-                a.source.value.localeCompare(b.source.value)
+                aLength - bLength || naturalSort(a.source.value, b.source.value)
             );
 
         if (options.importOrderSortByLength === 'desc')
             return (
-                bLength - aLength ||
-                a.source.value.localeCompare(b.source.value)
+                bLength - aLength || naturalSort(a.source.value, b.source.value)
             );
 
         return naturalSort(a.source.value, b.source.value);
