@@ -112,7 +112,7 @@ used to order imports within each match group.
 
     /**
      * The import attributes/assertions syntax to use. "with" for import "..." with { type: "json" },
-     * "assert" for import "..." assert { type: "json" }, and "with-legacy" for import "..." with type: "json".
+     * and "assert" for import "..." assert { type: "json" }.
      *
      * ```
      * "importOrderImportAttributesKeyword": 'with',
@@ -120,7 +120,7 @@ used to order imports within each match group.
      *
      * _Default behavior:_ When not specified, @babel/generator will try to match the style in the input code based on the AST shape.
      */
-    importOrderImportAttributesKeyword?: 'assert' | 'with' | 'with-legacy';
+    importOrderImportAttributesKeyword?: 'assert' | 'with';
 
     /**
      * An array of glob patterns for files that should be skipped by the import sorting.

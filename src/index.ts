@@ -41,7 +41,7 @@ const svelteParser = (await loadPrettierPlugin('prettier-plugin-svelte'))
 
 const options: SupportOptions = {
     importOrderExclude: {
-        type: 'path',
+        type: 'string',
         category: 'Global',
         array: true,
         default: [{ value: [] }],
@@ -49,7 +49,7 @@ const options: SupportOptions = {
             'Provide a list of glob patterns to exclude from import sorting.',
     },
     importOrder: {
-        type: 'path',
+        type: 'string',
         category: 'Global',
         array: true,
         default: [{ value: [] }],
@@ -62,7 +62,7 @@ const options: SupportOptions = {
         description: 'Provide a case sensitivity boolean flag',
     },
     importOrderParserPlugins: {
-        type: 'path',
+        type: 'string',
         category: 'Global',
         array: true,
         // By default, we add ts and jsx as parsers but if users define something
@@ -113,9 +113,19 @@ const options: SupportOptions = {
         description: 'Should side effects be sorted?',
     },
     importOrderImportAttributesKeyword: {
-        type: 'string',
+        type: 'choice',
         category: 'Global',
         default: 'with',
+        choices: [
+            {
+                value: 'with',
+                description: 'import "..." with { type: "json" }',
+            },
+            {
+                value: 'assert',
+                description: 'import "..." assert { type: "json" }',
+            },
+        ],
         description: 'Provide a keyword for import attributes',
     },
 };
