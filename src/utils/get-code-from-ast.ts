@@ -5,7 +5,7 @@ import {
     PRETTIER_PLUGIN_SORT_IMPORTS_NEW_LINE,
     newLineCharacters,
 } from '../constants.js';
-import { PrettierOptions } from '../types';
+import { PrettierOptions } from '../types.js';
 import { assembleUpdatedCode } from './assemble-updated-code.js';
 import { getAllCommentsFromNodes } from './get-all-comments-from-nodes.js';
 import { interopDefault } from './interop-default.js';

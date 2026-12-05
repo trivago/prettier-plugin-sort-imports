@@ -2,8 +2,8 @@ import { ParserOptions } from '@babel/parser';
 import { CommentBlock, CommentLine, ImportDeclaration } from '@babel/types';
 import { expect, test } from 'vitest';
 
-import { getAllCommentsFromNodes } from '../get-all-comments-from-nodes';
-import { getSortedNodes } from '../get-sorted-nodes';
+import { getAllCommentsFromNodes } from '../get-all-comments-from-nodes.js';
+import { getSortedNodes } from '../get-sorted-nodes.js';
 import { getImportNodes } from './helpers/get-import-nodes.js';
 
 const getSortedImportNodes = (code: string, options?: ParserOptions) => {
