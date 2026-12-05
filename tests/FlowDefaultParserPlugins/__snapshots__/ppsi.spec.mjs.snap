@@ -1,0 +1,72 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`enum.js - flow-verify > enum.js 1`] = `
+// @flow
+import sameLevelRelativePath from "./sameLevelRelativePath";
+import thirdParty from "third-party";
+import abc from "@core/abc";
+
+enum Status {
+    Active,
+    Off,
+}
+
+export { Status, abc, sameLevelRelativePath, thirdParty };
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// @flow
+import thirdParty from "third-party";
+
+import abc from "@core/abc";
+
+import sameLevelRelativePath from "./sameLevelRelativePath";
+
+enum Status {
+    Active,
+    Off,
+}
+
+export { Status, abc, sameLevelRelativePath, thirdParty };
+
+`;
+
+exports[`flow-syntax.js - flow-verify > flow-syntax.js 1`] = `
+// @flow
+import sameLevelRelativePath from "./sameLevelRelativePath";
+import thirdParty from "third-party";
+import { type Something } from "./__generated__/";
+import abc from "@core/abc";
+
+type Props = {| +name: string, value?: ?Something |};
+
+export const Greeting = ({ name }: Props) => <p>{name}</p>;
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// @flow
+import thirdParty from "third-party";
+
+import abc from "@core/abc";
+
+import { type Something } from "./__generated__/";
+import sameLevelRelativePath from "./sameLevelRelativePath";
+
+type Props = {| +name: string, value?: ?Something |};
+
+export const Greeting = ({ name }: Props) => <p>{name}</p>;
+
+`;
+
+exports[`no-pragma.js - flow-verify > no-pragma.js 1`] = `
+import sameLevelRelativePath from "./sameLevelRelativePath";
+import thirdParty from "third-party";
+import abc from "@core/abc";
+
+const result = thirdParty<string, number>(sameLevelRelativePath, abc);
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import thirdParty from "third-party";
+
+import abc from "@core/abc";
+
+import sameLevelRelativePath from "./sameLevelRelativePath";
+
+const result = thirdParty<string, number>(sameLevelRelativePath, abc);
+
+`;

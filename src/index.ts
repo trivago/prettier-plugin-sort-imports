@@ -1,7 +1,9 @@
 import type { Options } from 'prettier';
+import { parsers as acornParsers } from 'prettier/plugins/acorn';
 import { parsers as babelParsers } from 'prettier/plugins/babel';
 import { parsers as flowParsers } from 'prettier/plugins/flow';
 import { parsers as htmlParsers } from 'prettier/plugins/html';
+import { parsers as meriyahParsers } from 'prettier/plugins/meriyah';
 import { parsers as typescriptParsers } from 'prettier/plugins/typescript';
 
 import { defaultPreprocessor } from './preprocessors/default-processor.js';
@@ -101,12 +103,32 @@ export default {
             ...babelParsers.babel,
             preprocess: defaultPreprocessor,
         },
+        'babel-flow': {
+            ...babelParsers['babel-flow'],
+            preprocess: defaultPreprocessor,
+        },
+        'babel-ts': {
+            ...babelParsers['babel-ts'],
+            preprocess: defaultPreprocessor,
+        },
         flow: {
             ...flowParsers.flow,
             preprocess: defaultPreprocessor,
         },
         typescript: {
             ...typescriptParsers.typescript,
+            preprocess: defaultPreprocessor,
+        },
+        acorn: {
+            ...acornParsers.acorn,
+            preprocess: defaultPreprocessor,
+        },
+        espree: {
+            ...acornParsers.espree,
+            preprocess: defaultPreprocessor,
+        },
+        meriyah: {
+            ...meriyahParsers.meriyah,
             preprocess: defaultPreprocessor,
         },
         vue: {

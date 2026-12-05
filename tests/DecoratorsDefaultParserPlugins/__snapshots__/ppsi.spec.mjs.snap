@@ -1,0 +1,73 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`accessor.ts - typescript-verify > accessor.ts 1`] = `
+import { tracked } from "./tracked";
+import { reactive } from "third-party";
+import { logged } from "@core/logged";
+
+export class Counter {
+    @tracked accessor count = 0;
+    static accessor instances = 0;
+    @logged @reactive accessor label: string = "";
+
+    // a field that is only named accessor
+    accessor = "plain field";
+}
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import { reactive } from "third-party";
+
+import { logged } from "@core/logged";
+
+import { tracked } from "./tracked";
+
+export class Counter {
+    @tracked accessor count = 0;
+    static accessor instances = 0;
+    @logged @reactive accessor label: string = "";
+
+    // a field that is only named accessor
+    accessor = "plain field";
+}
+
+`;
+
+exports[`decorators.ts - typescript-verify > decorators.ts 1`] = `
+import { Service } from "./service";
+import { Component, Inject, Input } from "@angular/core";
+import type { Config } from "./config";
+import { TOKEN } from "@core/token";
+
+@Component({ selector: "app-root" })
+export class AppComponent {
+    @Input() name = "";
+
+    constructor(
+        @Inject(TOKEN) private readonly config: Config,
+        private readonly service: Service,
+    ) {}
+}
+
+export @Component({ selector: "app-other" }) class OtherComponent {}
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import { Component, Inject, Input } from "@angular/core";
+
+import { TOKEN } from "@core/token";
+
+import type { Config } from "./config";
+import { Service } from "./service";
+
+@Component({ selector: "app-root" })
+export class AppComponent {
+    @Input() name = "";
+
+    constructor(
+        @Inject(TOKEN) private readonly config: Config,
+        private readonly service: Service,
+    ) {}
+}
+
+export
+@Component({ selector: "app-other" })
+class OtherComponent {}
+
+`;
