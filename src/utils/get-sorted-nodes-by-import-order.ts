@@ -4,7 +4,6 @@ import {
     THIRD_PARTY_MODULES_SPECIAL_WORD,
     newLineNode,
 } from '../constants.js';
-import { naturalSort } from '../natural-sort/index.js';
 import { GetSortedNodes, ImportGroups, ImportOrLine } from '../types';
 import {
     compileImportOrder,
@@ -21,10 +20,9 @@ import { getSortedNodesGroup } from './get-sorted-nodes-group.js';
  * @param options Options to influence the behavior of the sorting algorithm.
  */
 export const getSortedNodesByImportOrder: GetSortedNodes = (nodes, options) => {
-    naturalSort.insensitive = options.importOrderCaseInsensitive;
-
     let { importOrder, importOrderSortByLength } = options;
     const {
+        importOrderCaseInsensitive,
         importOrderSeparation,
         importOrderSortSpecifiers,
         importOrderGroupNamespaceSpecifiers,
@@ -77,6 +75,7 @@ export const getSortedNodesByImportOrder: GetSortedNodes = (nodes, options) => {
         if (groupNodes.length === 0) continue;
 
         const sortedInsideGroup = getSortedNodesGroup(groupNodes, {
+            importOrderCaseInsensitive,
             importOrderGroupNamespaceSpecifiers,
             importOrderSortByLength,
         });
@@ -84,7 +83,7 @@ export const getSortedNodesByImportOrder: GetSortedNodes = (nodes, options) => {
         // Sort the import specifiers
         if (importOrderSortSpecifiers) {
             sortedInsideGroup.forEach((node) =>
-                getSortedImportSpecifiers(node),
+                getSortedImportSpecifiers(node, importOrderCaseInsensitive),
             );
         }
 

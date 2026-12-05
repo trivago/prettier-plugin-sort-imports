@@ -30,3 +30,17 @@ test('should return correct sorted nodes with default import', () => {
         'reduce',
     ]);
 });
+
+test('should sort specifiers case-insensitively when asked', () => {
+    const code = `import { b, C, a } from 'z';`;
+    const sortedNames = (importOrderCaseInsensitive: boolean) =>
+        getSortedNodesModulesNames(
+            getSortedImportSpecifiers(
+                getImportNodes(code)[0],
+                importOrderCaseInsensitive,
+            ).specifiers,
+        );
+
+    expect(sortedNames(false)).toEqual(['C', 'a', 'b']);
+    expect(sortedNames(true)).toEqual(['a', 'b', 'C']);
+});
