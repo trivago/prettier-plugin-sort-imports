@@ -5,11 +5,10 @@
     "main": "lib/src/index.js",
     "files": [
         "lib",
-        "types",
         "CHANGELOG.md"
     ],
     "type": "module",
-    "types": "types/index.d.ts",
+    "types": "lib/src/index.d.ts",
     "repository": {
         "url": "https://github.com/trivago/prettier-plugin-sort-imports",
         "type": "git"

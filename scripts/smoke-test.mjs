@@ -73,12 +73,19 @@ try {
     const unexpected = packedFiles.filter(
         (file) =>
             file.includes('__tests__') ||
-            !/^(lib\/|types\/|package\.json$|README\.md$|LICENSE$|CHANGELOG\.md$)/.test(
+            !/^(lib\/|package\.json$|README\.md$|LICENSE$|CHANGELOG\.md$)/.test(
                 file,
             ),
     );
     if (unexpected.length > 0) {
         fail(`unexpected files in package:\n  ${unexpected.join('\n  ')}`);
+    }
+    // the "types" entry in package.json must point at a packed file
+    const missing = ['lib/src/index.js', 'lib/src/index.d.ts'].filter(
+        (file) => !packedFiles.includes(file),
+    );
+    if (missing.length > 0) {
+        fail(`missing files in package: ${missing.join(', ')}`);
     }
     console.log(`✓ package contains ${packedFiles.length} expected files`);
 
