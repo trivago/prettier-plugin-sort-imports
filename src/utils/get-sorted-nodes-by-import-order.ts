@@ -1,5 +1,4 @@
 import {
-    BUILTIN_MODULES_SPECIAL_WORD,
     SEPARATOR_SPECIAL_WORD,
     THIRD_PARTY_MODULES_SPECIAL_WORD,
     newLineNode,
@@ -20,9 +19,10 @@ import { getSortedNodesGroup } from './get-sorted-nodes-group.js';
  * @param options Options to influence the behavior of the sorting algorithm.
  */
 export const getSortedNodesByImportOrder: GetSortedNodes = (nodes, options) => {
-    let { importOrder, importOrderSortByLength } = options;
+    let { importOrder } = options;
     const {
         importOrderCaseInsensitive,
+        importOrderSortByLength,
         importOrderSeparation,
         importOrderSortSpecifiers,
         importOrderGroupNamespaceSpecifiers,
@@ -41,12 +41,6 @@ export const getSortedNodesByImportOrder: GetSortedNodes = (nodes, options) => {
             [regexp]: [],
         }),
         {},
-    );
-
-    const importOrderWithOutSpecialWords = importOrder.filter(
-        (group) =>
-            group !== THIRD_PARTY_MODULES_SPECIAL_WORD &&
-            group !== BUILTIN_MODULES_SPECIAL_WORD,
     );
 
     const importOrderMatchers = compileImportOrder(importOrder);
