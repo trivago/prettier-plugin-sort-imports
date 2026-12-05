@@ -1,12 +1,21 @@
 import generateModule from '@babel/generator';
 import { Statement, file } from '@babel/types';
 
-import { newLineCharacters } from '../constants.js';
+import {
+    PRETTIER_PLUGIN_SORT_IMPORTS_NEW_LINE,
+    newLineCharacters,
+} from '../constants.js';
 import { PrettierOptions } from '../types';
 import { assembleUpdatedCode } from './assemble-updated-code.js';
 import { getAllCommentsFromNodes } from './get-all-comments-from-nodes.js';
 
 const generate = (generateModule as any).default || generateModule;
+
+// how @babel/generator prints the newLineNode placeholder statement
+const newLinePlaceholder = new RegExp(
+    `"${PRETTIER_PLUGIN_SORT_IMPORTS_NEW_LINE}";`,
+    'gi',
+);
 
 /**
  * This function generate a code string from the passed nodes.
@@ -48,10 +57,7 @@ export const getCodeFromAst = (
     return assembleUpdatedCode(
         originalCode,
         nodesToRemoveFromCode,
-        code.replace(
-            /"PRETTIER_PLUGIN_SORT_IMPORTS_NEW_LINE";/gi,
-            newLineCharacters,
-        ),
+        code.replace(newLinePlaceholder, newLineCharacters),
         injectIdx,
     );
 };
