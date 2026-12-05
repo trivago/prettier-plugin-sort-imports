@@ -5,7 +5,7 @@ import {
     removeComments,
 } from '@babel/types';
 
-import { ImportOrLine } from '../types';
+import { ImportOrLine } from '../types.js';
 
 const isSameLocation = (
     a: SourceLocation | null | undefined,

@@ -1,7 +1,7 @@
 import { ImportDeclaration } from '@babel/types';
 import { expect, test } from 'vitest';
 
-import { getSortedNodes } from '../get-sorted-nodes';
+import { getSortedNodes } from '../get-sorted-nodes.js';
 import { getImportNodes } from './helpers/get-import-nodes.js';
 import { getSortedNodesModulesNames } from './helpers/get-sorted-nodes-modules-names.js';
 import { getSortedNodesNames } from './helpers/get-sorted-nodes-names.js';

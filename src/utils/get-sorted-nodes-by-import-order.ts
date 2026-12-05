@@ -3,7 +3,7 @@ import {
     THIRD_PARTY_MODULES_SPECIAL_WORD,
     newLineNode,
 } from '../constants.js';
-import { GetSortedNodes, ImportGroups, ImportOrLine } from '../types';
+import { GetSortedNodes, ImportGroups, ImportOrLine } from '../types.js';
 import {
     compileImportOrder,
     getImportNodesMatchedGroup,

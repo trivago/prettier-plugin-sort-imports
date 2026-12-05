@@ -1,4 +1,4 @@
-import { PrettierOptions } from '../types';
+import { PrettierOptions } from '../types.js';
 import { preprocessor } from './preprocessor.js';
 
 export function defaultPreprocessor(code: string, options: PrettierOptions) {
