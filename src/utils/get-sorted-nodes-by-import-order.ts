@@ -1,5 +1,3 @@
-import { clone } from 'lodash-es';
-
 import {
     BUILTIN_MODULES_SPECIAL_WORD,
     SEPARATOR_SPECIAL_WORD,
@@ -32,7 +30,7 @@ export const getSortedNodesByImportOrder: GetSortedNodes = (nodes, options) => {
         importOrderGroupNamespaceSpecifiers,
     } = options;
 
-    const originalNodes = nodes.map(clone);
+    const originalNodes = nodes.map((node) => ({ ...node }));
     const finalNodes: ImportOrLine[] = [];
 
     if (!importOrder.includes(THIRD_PARTY_MODULES_SPECIAL_WORD)) {
