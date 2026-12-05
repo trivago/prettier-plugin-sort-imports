@@ -3,6 +3,11 @@
     "version": "6.0.3",
     "description": "A prettier plugins to sort imports in provided RegEx order",
     "main": "lib/src/index.js",
+    "files": [
+        "lib",
+        "types",
+        "CHANGELOG.md"
+    ],
     "type": "module",
     "types": "types/index.d.ts",
     "repository": {
@@ -12,7 +17,8 @@
     "homepage": "https://github.com/trivago/prettier-plugin-sort-imports#readme",
     "scripts": {
         "prepare": "pnpm run compile",
-        "compile": "tsc",
+        "clean": "node -e \"fs.rmSync('lib', { recursive: true, force: true })\"",
+        "compile": "pnpm run clean && tsc -p tsconfig.build.json",
         "preexample": "pnpm run compile",
         "example": "prettier --config ./examples/.prettierrc --ignore-path=",
         "test": "vitest run",
