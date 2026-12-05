@@ -271,12 +271,11 @@ import foo from 'foo'
 
 #### `importOrderImportAttributesKeyword`
 
-**type**: `'assert' | 'with' | 'with-legacy'`
+**type**: `'assert' | 'with'`
 
 The import attributes/assertions syntax: 
 - `with`: `import "..." with { type: "json" }`
 - `assert`: `import "..." assert { type: "json" }`
-- `with-legacy`: `import "..." with type: "json"`.
 
 ```json
   "importOrderImportAttributesKeyword": 'with'
