@@ -1,5 +1,47 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`directive.gjs - ember-template-tag-verify > directive.gjs 1`] = `
+"use strict";
+import b from "./b";
+import a from "@core/a";
+import z from "z";
+
+<template>hi</template>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+"use strict";
+import z from "z";
+
+import a from "@core/a";
+
+import b from "./b";
+
+<template>hi</template>
+
+`;
+
+exports[`header-comment.gjs - ember-template-tag-verify > header-comment.gjs 1`] = `
+// Copyright header: stays at the top
+import b from "./b";
+import a from "@core/a";
+import z from "z";
+
+const greeting = "hi";
+
+<template>{{greeting}}</template>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// Copyright header: stays at the top
+import z from "z";
+
+import a from "@core/a";
+
+import b from "./b";
+
+const greeting = "hi";
+
+<template>{{greeting}}</template>
+
+`;
+
 exports[`sfc.gjs - ember-template-tag-verify > sfc.gjs 1`] = `
 // I am top level comment in this file.
 import z from 'z';
@@ -29,6 +71,7 @@ export default class Foo extends Component {
     Top-level class template
   </template>
 }~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// I am top level comment in this file.
 import { action } from "@ember/object";
 import Component from "@glimmer/component";
 import thirdParty from "third-party";
@@ -47,8 +90,6 @@ import threeLevelRelativePath from "../../../threeLevelRelativePath";
 import twoLevelRelativePath from "../../twoLevelRelativePath";
 import oneLevelRelativePath from "../oneLevelRelativePath";
 import sameLevelRelativePath from "./sameLevelRelativePath";
-
-// I am top level comment in this file.
 
 const what = <template>Used as an expression</template>;
 
@@ -100,6 +141,7 @@ export default class Foo extends Component<FooSignature> {
     Top-level class template
   </template>
 }~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// I am top level comment in this file.
 import { action } from "@ember/object";
 import type RouterService from "@ember/routing/router-service";
 import Component from "@glimmer/component";
@@ -120,8 +162,6 @@ import threeLevelRelativePath from "../../../threeLevelRelativePath";
 import twoLevelRelativePath from "../../twoLevelRelativePath";
 import oneLevelRelativePath from "../oneLevelRelativePath";
 import sameLevelRelativePath from "./sameLevelRelativePath";
-
-// I am top level comment in this file.
 
 interface FooSignature {
     Args: {
