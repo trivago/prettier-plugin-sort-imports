@@ -1,5 +1,5 @@
-import { ParserPlugin } from '@babel/parser';
-import { Config } from 'prettier';
+import type { ParserPlugin } from '@babel/parser';
+import type { Config } from 'prettier';
 
 export type ImportOrderParserPlugin =
     | Extract<ParserPlugin, string>
