@@ -1,0 +1,28 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`as-cast.js - flow-verify > as-cast.js 1`] = `
+// @flow
+import sameLevelRelativePath from "./sameLevelRelativePath";
+import thirdParty from "third-party";
+import type { Thenable } from "@core/types";
+
+export type Unwrapped<T> = T extends null | void ? T : empty;
+
+const thenable = thirdParty as any as Thenable<string>;
+
+export { sameLevelRelativePath, thenable };
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// @flow
+import thirdParty from "third-party";
+
+import type { Thenable } from "@core/types";
+
+import sameLevelRelativePath from "./sameLevelRelativePath";
+
+export type Unwrapped<T> = T extends null | void ? T : empty;
+
+const thenable = thirdParty as any as Thenable<string>;
+
+export { sameLevelRelativePath, thenable };
+
+`;
