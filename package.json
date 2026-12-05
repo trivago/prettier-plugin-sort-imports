@@ -25,7 +25,8 @@
         "type-check": "tsc --noEmit",
         "prepublishOnly": "pnpm run compile && pnpm run test",
         "prettify": "prettier --write .",
-        "format:check": "prettier --check ."
+        "format:check": "prettier --check .",
+        "smoke-test": "node scripts/smoke-test.mjs"
     },
     "keywords": [
         "prettier",
