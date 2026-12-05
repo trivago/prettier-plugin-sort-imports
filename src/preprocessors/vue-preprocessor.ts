@@ -1,15 +1,15 @@
 import { PrettierOptions } from '../types';
+import { lazyOptionalDependency } from '../utils/load-optional-dependency.js';
 import { preprocessor } from './preprocessor.js';
 
-let vueCompilerSfc: typeof import('@vue/compiler-sfc') | undefined;
-
-try {
-    vueCompilerSfc = await import('@vue/compiler-sfc');
-} catch {
-    // Do not error because the dependency is optional.
-}
+// loaded on the first .vue file, so other files don't pay for it
+const getVueCompilerSfc =
+    lazyOptionalDependency<typeof import('@vue/compiler-sfc')>(
+        '@vue/compiler-sfc',
+    );
 
 export function vuePreprocessor(code: string, options: PrettierOptions) {
+    const vueCompilerSfc = getVueCompilerSfc();
     if (!vueCompilerSfc) {
         throw new Error(
             "Missing peer dependency '@vue/compiler-sfc'. Please install it to use the vue parser.",
