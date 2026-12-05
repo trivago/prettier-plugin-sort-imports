@@ -1,14 +1,8 @@
+import type { Parser, ParserOptions } from 'prettier';
+
 import { PrettierOptions } from '../types';
 import { lazyOptionalDependency } from '../utils/load-optional-dependency.js';
 import { preprocessor } from './preprocessor.js';
-
-let prettierPluginSvelte: typeof import('prettier-plugin-svelte') | undefined;
-
-try {
-    prettierPluginSvelte = await import('prettier-plugin-svelte');
-} catch {
-    // Do not error because the dependency is optional.
-}
 
 // loaded on the first .svelte file, so other files don't pay for it
 const getSvelteCompiler =
@@ -40,14 +34,16 @@ const sortImports = (code: string, options: PrettierOptions) => {
     }, code);
 };
 
-export function sveltePreprocessor(code: string, options: PrettierOptions) {
-    const sorted = sortImports(code, options);
-
-    if (!prettierPluginSvelte) {
-        throw new Error(
-            "Missing peer dependency 'prettier-plugin-svelte'. Please install it to use the svelte parser.",
-        );
-    }
-    // @ts-expect-error TODO: Fix this type error
-    return prettierPluginSvelte.parsers.svelte.preprocess(sorted, options);
-}
+/**
+ * Returns the svelte parser's preprocess: sorts the imports in each script
+ * block, then runs prettier-plugin-svelte's own preprocess.
+ * @param svelteParser prettier-plugin-svelte's svelte parser
+ */
+export const createSveltePreprocessor =
+    (svelteParser: Parser) =>
+    (code: string, options: PrettierOptions & ParserOptions) => {
+        const sorted = sortImports(code, options);
+        return svelteParser.preprocess
+            ? svelteParser.preprocess(sorted, options)
+            : sorted;
+    };

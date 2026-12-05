@@ -8,8 +8,9 @@ import {
 import { PrettierOptions } from '../types';
 import { assembleUpdatedCode } from './assemble-updated-code.js';
 import { getAllCommentsFromNodes } from './get-all-comments-from-nodes.js';
+import { interopDefault } from './interop-default.js';
 
-const generate = (generateModule as any).default || generateModule;
+const generate = interopDefault(generateModule);
 
 // how @babel/generator prints the newLineNode placeholder statement
 const newLinePlaceholder = new RegExp(
