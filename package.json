@@ -9,6 +9,13 @@
     ],
     "type": "module",
     "types": "lib/src/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./lib/src/index.d.ts",
+            "default": "./lib/src/index.js"
+        },
+        "./package.json": "./package.json"
+    },
     "repository": {
         "url": "https://github.com/trivago/prettier-plugin-sort-imports",
         "type": "git"
