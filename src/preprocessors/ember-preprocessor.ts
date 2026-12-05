@@ -25,8 +25,8 @@ const sortImports = (code: string, options: PrettierOptions) => {
     }) {
         if (!collection) return;
 
-        for (let [, info] of Object.entries({ ...collection })) {
-            for (let pos of info) {
+        for (const [, info] of Object.entries({ ...collection })) {
+            for (const pos of info) {
                 firstImportStart = Math.min(firstImportStart, pos.start);
                 justImports += code.slice(pos.start, pos.end + 1);
 
