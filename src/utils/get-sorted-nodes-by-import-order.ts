@@ -8,7 +8,10 @@ import {
 } from '../constants.js';
 import { naturalSort } from '../natural-sort/index.js';
 import { GetSortedNodes, ImportGroups, ImportOrLine } from '../types';
-import { getImportNodesMatchedGroup } from './get-import-nodes-matched-group.js';
+import {
+    compileImportOrder,
+    getImportNodesMatchedGroup,
+} from './get-import-nodes-matched-group.js';
 import { getSortedImportSpecifiers } from './get-sorted-import-specifiers.js';
 import { getSortedNodesGroup } from './get-sorted-nodes-group.js';
 
@@ -50,8 +53,12 @@ export const getSortedNodesByImportOrder: GetSortedNodes = (nodes, options) => {
             group !== BUILTIN_MODULES_SPECIAL_WORD,
     );
 
+    const importOrderMatchers = compileImportOrder(importOrder);
     for (const node of originalNodes) {
-        const matchedGroup = getImportNodesMatchedGroup(node, importOrder);
+        const matchedGroup = getImportNodesMatchedGroup(
+            node,
+            importOrderMatchers,
+        );
         importOrderGroups[matchedGroup].push(node);
     }
 
