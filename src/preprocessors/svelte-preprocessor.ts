@@ -22,14 +22,17 @@ const sortImports = (code: string, options: PrettierOptions) => {
 
     const { parse } = svelteCompiler;
     const { instance, module } = parse(code);
-    const sources = [instance, module].filter(booleanGuard);
+    // Splice each script's content by its offsets, last block first, so the
+    // offsets of the blocks still to be replaced stay valid.
+    const sources = [instance, module]
+        .filter(booleanGuard)
+        .sort((a, b) => b.content.start - a.content.start);
     if (!sources.length) return code;
 
     return sources.reduce((code, source) => {
-        const snippet = code.slice(source.content.start, source.content.end);
-        const preprocessed = preprocessor(snippet, options);
-        const result = code.replace(snippet, `\n${preprocessed}\n`);
-        return result;
+        const { start, end } = source.content;
+        const preprocessed = preprocessor(code.slice(start, end), options);
+        return `${code.slice(0, start)}\n${preprocessed}\n${code.slice(end)}`;
     }, code);
 };
 
