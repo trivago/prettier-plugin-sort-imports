@@ -505,3 +505,25 @@ function getSeparationData(
             value: x.type === 'ImportDeclaration' ? x.source.value : undefined,
         }));
 }
+
+test('importOrderSortByLength breaks ties with importOrderCaseInsensitive', () => {
+    const sameLength = `import a from './a';
+import B from './B';
+import c from './c';
+`;
+    const sortByLength = (importOrderCaseInsensitive: boolean) =>
+        getSortedNodesNames(
+            getSortedNodes(getImportNodes(sameLength), {
+                importOrder: [],
+                importOrderCaseInsensitive,
+                importOrderSeparation: false,
+                importOrderGroupNamespaceSpecifiers: false,
+                importOrderSortSpecifiers: false,
+                importOrderSortByLength: 'asc',
+                importOrderSideEffects: true,
+            }) as ImportDeclaration[],
+        );
+
+    expect(sortByLength(false)).toEqual(['./B', './a', './c']);
+    expect(sortByLength(true)).toEqual(['./a', './B', './c']);
+});

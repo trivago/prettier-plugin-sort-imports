@@ -1,6 +1,9 @@
 import { expect, test } from 'vitest';
 
-import { getImportNodesMatchedGroup } from '../get-import-nodes-matched-group.js';
+import {
+    compileImportOrder,
+    getImportNodesMatchedGroup,
+} from '../get-import-nodes-matched-group.js';
 import { getImportNodes } from '../get-import-nodes.js';
 
 const code = `// first comment
@@ -27,7 +30,7 @@ test('should return correct matched groups', () => {
     for (const importNode of importNodes) {
         const matchedGroup = getImportNodesMatchedGroup(
             importNode,
-            importOrder,
+            compileImportOrder(importOrder),
         );
         matchedGroups.push(matchedGroup);
     }
@@ -59,7 +62,7 @@ import { internalFn } from './internal-fn-module';
     for (const importNode of importNodes) {
         const matchedGroup = getImportNodesMatchedGroup(
             importNode,
-            importOrder,
+            compileImportOrder(importOrder),
         );
         matchedGroups.push(matchedGroup);
     }
@@ -82,7 +85,7 @@ import { internalFn } from './internal-fn-module';
     for (const importNode of importNodes) {
         const matchedGroup = getImportNodesMatchedGroup(
             importNode,
-            importOrder,
+            compileImportOrder(importOrder),
         );
         matchedGroups.push(matchedGroup);
     }
@@ -101,8 +104,30 @@ test('should return THIRD_PARTY_MODULES as matched group with empty order list',
     for (const importNode of importNodes) {
         const matchedGroup = getImportNodesMatchedGroup(
             importNode,
-            importOrder,
+            compileImportOrder(importOrder),
         );
         expect(matchedGroup).toEqual('<THIRD_PARTY_MODULES>');
     }
+});
+
+test('compileImportOrder compiles patterns once and skips special words', () => {
+    const { groups } = compileImportOrder([
+        '<BUILTIN_MODULES>',
+        '<THIRD_PARTY_MODULES>',
+        '<THIRD_PARTY_TS_TYPES>',
+        '<SEPARATOR>',
+        '^@core/(.*)$',
+        '<TS_TYPES>^[./]',
+    ]);
+    expect(groups.map(({ group }) => group)).toEqual([
+        '^@core/(.*)$',
+        '<TS_TYPES>^[./]',
+    ]);
+    expect(groups[1].regExp.source).toEqual('^[./]');
+});
+
+test('compileImportOrder names the invalid importOrder entry', () => {
+    expect(() => compileImportOrder(['^[./]', '^@core/(.*'])).toThrow(
+        /^Invalid regular expression in importOrder: "\^@core\/\(\.\*"\. Invalid regular expression: .*Unterminated group/,
+    );
 });

@@ -10,6 +10,13 @@ import { getSortedNodes } from '../utils/get-sorted-nodes.js';
 import { isSortImportsIgnored } from '../utils/is-sort-imports-ignored.js';
 import { shouldSkipFile } from '../utils/should-skip-file.js';
 
+/**
+ * Recoverable parse errors that leave the AST complete. `export { name }` of a
+ * name not declared in the script is valid when the name comes from elsewhere,
+ * such as a Svelte snippet exported from `<script module>`.
+ */
+const IGNORED_PARSE_ERRORS = new Set(['ModuleExportUndefined']);
+
 export function preprocessor(code: string, options: PrettierOptions) {
     const {
         importOrderParserPlugins,
@@ -40,6 +47,15 @@ export function preprocessor(code: string, options: PrettierOptions) {
     };
 
     const ast = babelParser(code, parserOptions);
+
+    // The code has errors that the parser recovered from. Sorting a partial AST
+    // can move imports out of blocks or crash on duplicate declarations, so
+    // leave the code to Prettier, which formats or reports it as it would
+    // without this plugin.
+    if (
+        ast.errors?.some((error) => !IGNORED_PARSE_ERRORS.has(error.reasonCode))
+    )
+        return code;
 
     if (isSortImportsIgnored(ast.program.body[0]?.leadingComments ?? []))
         return code;
