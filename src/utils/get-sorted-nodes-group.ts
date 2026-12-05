@@ -1,15 +1,18 @@
 import { ImportDeclaration } from '@babel/types';
 
-import { naturalSort } from '../natural-sort/index.js';
+import { getNaturalSort } from '../natural-sort/index.js';
 import { PrettierOptions } from '../types';
 
 export const getSortedNodesGroup = (
     imports: ImportDeclaration[],
     options: Pick<
         PrettierOptions,
-        'importOrderGroupNamespaceSpecifiers' | 'importOrderSortByLength'
+        | 'importOrderCaseInsensitive'
+        | 'importOrderGroupNamespaceSpecifiers'
+        | 'importOrderSortByLength'
     >,
 ) => {
+    const naturalSort = getNaturalSort(options.importOrderCaseInsensitive);
     return imports.sort((a, b) => {
         const aLength = (a.end || 0) - (a.start || 0);
         const bLength = (b.end || 0) - (b.start || 0);
