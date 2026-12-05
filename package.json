@@ -78,7 +78,7 @@
     },
     "peerDependencies": {
         "@vue/compiler-sfc": "3.x",
-        "prettier": "2.x - 3.x",
+        "prettier": "3.x",
         "prettier-plugin-ember-template-tag": ">= 2.0.0",
         "prettier-plugin-svelte": "3.x || 4.x",
         "svelte": "4.x || 5.x"
