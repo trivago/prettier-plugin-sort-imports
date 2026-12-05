@@ -7,15 +7,20 @@ const require = createRequire(import.meta.url);
  * is called, so files that don't need it don't pay for loading it. Returns
  * undefined when the dependency is not installed.
  * @param name module to require; it must ship a CommonJS (`require`) build
+ * @param from optional package to resolve `name` from, for a module that is
+ * that package's dependency rather than this plugin's
  */
-export const lazyOptionalDependency = <T>(name: string) => {
+export const lazyOptionalDependency = <T>(name: string, from?: string) => {
     let loaded = false;
     let module: T | undefined;
     return (): T | undefined => {
         if (!loaded) {
             loaded = true;
             try {
-                module = require(name) as T;
+                const resolveFrom = from
+                    ? createRequire(require.resolve(from))
+                    : require;
+                module = resolveFrom(name) as T;
             } catch {
                 // Do not error because the dependency is optional.
             }

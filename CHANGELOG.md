@@ -19,6 +19,7 @@ These are bug fixes, but they can change files that were already formatted with 
 - **Vue: replace script blocks by offset** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427) - When the script's text also appeared in the template, the template was rewritten instead.
 - **Sort only top-level imports** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427) - An import inside a block or a Flow `declare module` was moved to the top of the file, and duplicate declarations made formatting throw.
 - **Ember: keep header comments and directives above the imports** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427)
+- **Ember: ignore `import` lines inside `<template>` blocks** [#430](https://github.com/trivago/prettier-plugin-sort-imports/pull/430) - An `import` line in a code sample inside a template was moved to the top of the file, or made formatting fail with a duplicate declaration.
 - **`importOrderSortByLength` respects `importOrderCaseInsensitive`** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427) - Same-length paths that differ only in case may sort differently.
 - **Clearer error for an invalid `importOrder` pattern** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427) - The message now names `importOrder`.
 - **Stop publishing tests and dev files** [#424](https://github.com/trivago/prettier-plugin-sort-imports/pull/424)
