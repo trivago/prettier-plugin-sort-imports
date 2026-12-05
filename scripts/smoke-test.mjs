@@ -1,0 +1,162 @@
+/**
+ * Smoke test for the published package: builds and packs the plugin, installs
+ * the tarball into a fresh project the way a user would (with npm, outside
+ * this workspace), and formats a file with it.
+ *
+ * Usage: node scripts/smoke-test.mjs [prettier version range, default "3"]
+ */
+import { execFileSync, execSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const prettierVersion = process.argv[2] ?? '3';
+const repoRoot = path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)),
+    '..',
+);
+const workDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ppsi-smoke-'));
+const isWindows = process.platform === 'win32';
+
+const fail = (message) => {
+    throw new Error(message);
+};
+
+/**
+ * Quotes an argument for a cmd.exe command line. cmd.exe expands `%VAR%` and
+ * treats `"` specially even inside quotes, so refuse those instead of guessing.
+ */
+const quoteForCmd = (arg) => {
+    if (/["%]/.test(arg))
+        fail(`cannot safely pass argument to cmd.exe: ${arg}`);
+    return /[\s&|<>^()]/.test(arg) ? `"${arg}"` : arg;
+};
+
+/**
+ * Runs a command without a shell. On Windows, npm and pnpm are `.cmd` shims,
+ * which Node only runs through a shell; there the command line is built with
+ * every argument quoted, because Node joins arguments unescaped (DEP0190).
+ * Node itself (process.execPath) is an executable and never needs a shell.
+ */
+const run = (cmd, args, cwd) => {
+    const needsShell = isWindows && cmd !== process.execPath;
+    const options = {
+        cwd,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'inherit'],
+    };
+    const commandLine = needsShell
+        ? [cmd, ...args].map(quoteForCmd).join(' ')
+        : undefined;
+    try {
+        return needsShell
+            ? execSync(commandLine, options)
+            : execFileSync(cmd, args, options);
+    } catch {
+        // the command's own error output was already printed (stderr is inherited)
+        fail(`command failed: ${cmd} ${args.join(' ')}`);
+    }
+};
+
+try {
+    // 1. Pack (pnpm pack builds via the prepare script), and make sure only
+    //    runtime files end up in the tarball.
+    const pack = JSON.parse(
+        run(
+            'pnpm',
+            ['pack', '--pack-destination', workDir, '--json'],
+            repoRoot,
+        ),
+    );
+    const packedFiles = pack.files.map((file) => file.path);
+    const unexpected = packedFiles.filter(
+        (file) =>
+            file.includes('__tests__') ||
+            !/^(lib\/|types\/|package\.json$|README\.md$|LICENSE$|CHANGELOG\.md$)/.test(
+                file,
+            ),
+    );
+    if (unexpected.length > 0) {
+        fail(`unexpected files in package:\n  ${unexpected.join('\n  ')}`);
+    }
+    console.log(`✓ package contains ${packedFiles.length} expected files`);
+
+    // 2. Install the tarball into a fresh project.
+    fs.writeFileSync(
+        path.join(workDir, 'package.json'),
+        JSON.stringify({ name: 'smoke', private: true, type: 'module' }),
+    );
+    run(
+        'npm',
+        [
+            'install',
+            '--no-audit',
+            '--no-fund',
+            '--loglevel=error',
+            `prettier@${prettierVersion}`,
+            pack.filename,
+        ],
+        workDir,
+    );
+    const installedPrettier = JSON.parse(
+        fs.readFileSync(
+            path.join(workDir, 'node_modules/prettier/package.json'),
+            'utf8',
+        ),
+    ).version;
+
+    // 3. Format an unsorted file with the installed plugin.
+    fs.writeFileSync(
+        path.join(workDir, '.prettierrc'),
+        JSON.stringify({
+            plugins: ['@trivago/prettier-plugin-sort-imports'],
+            importOrder: ['^@core/(.*)$', '^[./]'],
+            importOrderSeparation: true,
+            importOrderSortSpecifiers: true,
+            singleQuote: true,
+        }),
+    );
+    fs.writeFileSync(
+        path.join(workDir, 'input.ts'),
+        [
+            "import { b, a } from './local';",
+            "import { logger } from '@core/logger';",
+            "import { readFile } from 'node:fs';",
+            "import React from 'react';",
+            '',
+            'export const x = 1;',
+            '',
+        ].join('\n'),
+    );
+    const formatted = run(
+        process.execPath,
+        [
+            path.join('node_modules', 'prettier', 'bin', 'prettier.cjs'),
+            'input.ts',
+        ],
+        workDir,
+    );
+    const expected = [
+        "import { readFile } from 'node:fs';",
+        "import React from 'react';",
+        '',
+        "import { logger } from '@core/logger';",
+        '',
+        "import { a, b } from './local';",
+        '',
+        'export const x = 1;',
+        '',
+    ].join('\n');
+    if (formatted !== expected) {
+        fail(
+            `unexpected output with prettier ${installedPrettier}:\n${formatted}\nexpected:\n${expected}`,
+        );
+    }
+    console.log(`✓ imports sorted with prettier ${installedPrettier}`);
+} catch (error) {
+    console.error(`✗ ${error.message}`);
+    process.exitCode = 1;
+} finally {
+    fs.rmSync(workDir, { recursive: true, force: true });
+}

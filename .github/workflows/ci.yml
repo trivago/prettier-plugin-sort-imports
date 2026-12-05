@@ -21,6 +21,10 @@ jobs:
       - run: pnpm type-check
       - run: pnpm format:check
       - run: pnpm compile
+      # install the packed tarball into a fresh project and format a file,
+      # with the newest and the oldest Prettier the peer range allows
+      - run: pnpm smoke-test
+      - run: pnpm smoke-test 3.0.0
 
   test:
     runs-on: ubuntu-latest
