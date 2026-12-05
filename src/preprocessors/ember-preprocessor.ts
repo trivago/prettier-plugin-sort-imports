@@ -13,6 +13,9 @@ const sortImports = (code: string, options: PrettierOptions) => {
     });
 
     let justImports = '';
+    // where the first import starts: anything before it, such as a header
+    // comment or a directive, stays above the sorted imports
+    let firstImportStart = code.length;
 
     function ingest(collection?: {
         [key: string]: readonly {
@@ -24,6 +27,7 @@ const sortImports = (code: string, options: PrettierOptions) => {
 
         for (let [, info] of Object.entries({ ...collection })) {
             for (let pos of info) {
+                firstImportStart = Math.min(firstImportStart, pos.start);
                 justImports += code.slice(pos.start, pos.end + 1);
 
                 let spaces = '';
@@ -41,10 +45,12 @@ const sortImports = (code: string, options: PrettierOptions) => {
     ingest(importsExports.typeNamedImports);
     ingest(importsExports.typeNamespaceImports);
 
-    let output = preprocessor(justImports, options);
-    let result = output + code;
+    if (!justImports) return code;
 
-    return result;
+    const output = preprocessor(justImports, options);
+    return (
+        code.slice(0, firstImportStart) + output + code.slice(firstImportStart)
+    );
 };
 
 export function emberPreprocessor(code: string, options: PrettierOptions) {
