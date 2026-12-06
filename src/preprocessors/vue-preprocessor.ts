@@ -17,7 +17,8 @@ export function vuePreprocessor(code: string, options: PrettierOptions) {
     }
 
     const { parse } = vueCompilerSfc;
-    const { descriptor } = parse(code);
+    // only the blocks' offsets are used, so skip building their source maps
+    const { descriptor } = parse(code, { sourceMap: false });
 
     // Splice each script's content by its offsets, last block first, so the
     // offsets of the blocks still to be replaced stay valid. Searching for the

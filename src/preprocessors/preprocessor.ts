@@ -86,6 +86,10 @@ export function preprocessor(code: string, options: PrettierOptions) {
         return code;
     }
 
+    // An import declaration needs the keyword, so without it there is nothing
+    // to sort and no reason to parse the code.
+    if (!code.includes('import')) return code;
+
     const ast = parse(code, getParserPluginLists(importOrderParserPlugins));
 
     if (isSortImportsIgnored(ast.program.body[0]?.leadingComments ?? []))
