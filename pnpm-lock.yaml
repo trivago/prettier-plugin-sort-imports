@@ -14,9 +14,6 @@ importers:
       '@babel/parser':
         specifier: ^7.28.0
         version: 7.29.14
-      '@babel/traverse':
-        specifier: ^7.28.0
-        version: 7.29.14
       '@babel/types':
         specifier: ^7.28.0
         version: 7.29.14
@@ -42,9 +39,6 @@ importers:
       '@types/babel__generator':
         specifier: ^7.27.0
         version: 7.27.0
-      '@types/babel__traverse':
-        specifier: ^7.20.7
-        version: 7.28.0
       '@types/node':
         specifier: ^22.10.10
         version: 22.18.12
