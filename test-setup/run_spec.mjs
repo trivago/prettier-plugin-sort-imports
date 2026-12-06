@@ -44,6 +44,7 @@ function run_spec(dirname, parsers, options) {
                 } catch (e) {
                     throw new Error(
                         `Problem occurred in ${path} file: ${e.message}`,
+                        { cause: e },
                     );
                 }
                 expect(

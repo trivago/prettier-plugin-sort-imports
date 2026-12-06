@@ -3,10 +3,10 @@ import { expect, test } from 'vitest';
 
 import { PRETTIER_PLUGIN_SORT_IMPORTS_NEW_LINE } from '../../constants.js';
 import { ImportOrLine } from '../../types';
-import { getImportNodes } from '../get-import-nodes.js';
-import { getSortedNodesModulesNames } from '../get-sorted-nodes-modules-names.js';
-import { getSortedNodesNames } from '../get-sorted-nodes-names.js';
 import { getSortedNodes } from '../get-sorted-nodes.js';
+import { getImportNodes } from './helpers/get-import-nodes.js';
+import { getSortedNodesModulesNames } from './helpers/get-sorted-nodes-modules-names.js';
+import { getSortedNodesNames } from './helpers/get-sorted-nodes-names.js';
 
 const code = `// first comment
 // second comment

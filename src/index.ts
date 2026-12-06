@@ -8,13 +8,15 @@ import { parsers as typescriptParsers } from 'prettier/plugins/typescript';
 
 import { defaultPreprocessor } from './preprocessors/default-processor.js';
 import { emberPreprocessor } from './preprocessors/ember-preprocessor.js';
-import { sveltePreprocessor } from './preprocessors/svelte-preprocessor.js';
+import { createSveltePreprocessor } from './preprocessors/svelte-preprocessor.js';
 import { vuePreprocessor } from './preprocessors/vue-preprocessor.js';
-import { createEmberParsers } from './utils/create-ember-parsers.js';
-import { createSvelteParsers } from './utils/create-svelte-parsers.js';
+import { loadPrettierPlugin } from './utils/load-prettier-plugin.js';
 
-const emberParsers = await createEmberParsers();
-const svelteParsers = await createSvelteParsers();
+const emberParser = (
+    await loadPrettierPlugin('prettier-plugin-ember-template-tag')
+)?.parsers?.['ember-template-tag'];
+const svelteParser = (await loadPrettierPlugin('prettier-plugin-svelte'))
+    ?.parsers?.svelte;
 
 const options: Options = {
     importOrderExclude: {
@@ -135,18 +137,18 @@ export default {
             ...htmlParsers.vue,
             preprocess: vuePreprocessor,
         },
-        ...(svelteParsers.parsers
+        ...(svelteParser
             ? {
                   svelte: {
-                      ...svelteParsers.parsers.svelte,
-                      preprocess: sveltePreprocessor,
+                      ...svelteParser,
+                      preprocess: createSveltePreprocessor(svelteParser),
                   },
               }
             : {}),
-        ...(emberParsers.parsers
+        ...(emberParser
             ? {
                   'ember-template-tag': {
-                      ...emberParsers.parsers['ember-template-tag'],
+                      ...emberParser,
                       preprocess: emberPreprocessor,
                   },
               }

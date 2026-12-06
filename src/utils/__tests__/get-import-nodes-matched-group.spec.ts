@@ -4,7 +4,7 @@ import {
     compileImportOrder,
     getImportNodesMatchedGroup,
 } from '../get-import-nodes-matched-group.js';
-import { getImportNodes } from '../get-import-nodes.js';
+import { getImportNodes } from './helpers/get-import-nodes.js';
 
 const code = `// first comment
 // second comment
@@ -26,7 +26,7 @@ test('should return correct matched groups', () => {
         '^[./]',
     ];
 
-    let matchedGroups: string[] = [];
+    const matchedGroups: string[] = [];
     for (const importNode of importNodes) {
         const matchedGroup = getImportNodesMatchedGroup(
             importNode,
@@ -58,7 +58,7 @@ import { internalFn } from './internal-fn-module';
     });
     const importOrder = ['^[^.].*', '^[.].*'];
 
-    let matchedGroups: string[] = [];
+    const matchedGroups: string[] = [];
     for (const importNode of importNodes) {
         const matchedGroup = getImportNodesMatchedGroup(
             importNode,
@@ -81,7 +81,7 @@ import { internalFn } from './internal-fn-module';
     });
     const importOrder = ['^[^.].*', '^[.].*', '<TS_TYPES>^[.].*'];
 
-    let matchedGroups: string[] = [];
+    const matchedGroups: string[] = [];
     for (const importNode of importNodes) {
         const matchedGroup = getImportNodesMatchedGroup(
             importNode,
