@@ -1,0 +1,49 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`duplicate-declaration.ts - typescript-verify > duplicate-declaration.ts 1`] = `
+import b from "./b";
+import a from "a";
+
+let value = 1;
+let value = 2;
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import a from "a";
+
+import b from "./b";
+
+let value = 1;
+let value = 2;
+
+`;
+
+exports[`export-not-declared-in-file.ts - typescript-verify > export-not-declared-in-file.ts 1`] = `
+import b from "./b";
+import a from "a";
+
+export { declaredElsewhere };
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import a from "a";
+
+import b from "./b";
+
+export { declaredElsewhere };
+
+`;
+
+exports[`import-inside-block.ts - typescript-verify > import-inside-block.ts 1`] = `
+import b from "./b";
+import a from "a";
+
+if (condition) {
+    import c from "c";
+}
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import a from "a";
+
+import b from "./b";
+
+if (condition) {
+    import c from "c";
+}
+
+`;

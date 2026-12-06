@@ -1,5 +1,29 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`scriptTextInTemplate.vue - vue-verify > scriptTextInTemplate.vue 1`] = `
+<template>
+<pre>
+import z from "z";
+</pre>
+</template>
+
+<script setup>
+import z from "z";
+</script>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<template>
+    <pre>
+import z from "z";
+</pre
+    >
+</template>
+
+<script setup>
+import z from "z";
+</script>
+
+`;
+
 exports[`setup.vue - vue-verify > setup.vue 1`] = `
 <script setup>
 // I am top level comment in this file.

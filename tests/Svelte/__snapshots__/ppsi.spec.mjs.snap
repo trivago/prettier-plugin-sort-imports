@@ -1,5 +1,57 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`dollar-patterns.svelte - svelte-verify > dollar-patterns.svelte 1`] = `
+<script>
+    import b from "./b$&";
+    import c from "./c$'";
+    import a from "a";
+</script>
+
+<p>hi</p>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<script>
+    import a from "a";
+
+    import b from "./b$&";
+    import c from "./c$'";
+</script>
+
+<p>hi</p>
+
+`;
+
+exports[`instance-before-module.svelte - svelte-verify > instance-before-module.svelte 1`] = `
+<script>
+    import b from "./b";
+    import a from "a";
+    let x = 1;
+</script>
+
+<script context="module">
+    import d from "./d";
+    import c from "c";
+</script>
+
+<p>{x}</p>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<script context="module">
+    import c from "c";
+
+    import d from "./d";
+</script>
+
+<script>
+    import a from "a";
+
+    import b from "./b";
+
+    let x = 1;
+</script>
+
+<p>{x}</p>
+
+`;
+
 exports[`module.svelte - svelte-verify > module.svelte 1`] = `
 <script context="module">
     // I am top level comment in this file.

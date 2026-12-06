@@ -19,31 +19,15 @@ export function vuePreprocessor(code: string, options: PrettierOptions) {
     const { parse } = vueCompilerSfc;
     const { descriptor } = parse(code);
 
-    const scriptContent = descriptor.script?.content;
-    const scriptSetupContent = descriptor.scriptSetup?.content;
+    // Splice each script's content by its offsets, last block first, so the
+    // offsets of the blocks still to be replaced stay valid. Searching for the
+    // content text instead could match the same text elsewhere in the file.
+    const blocks = [descriptor.script, descriptor.scriptSetup]
+        .flatMap((block) => (block?.content ? [block.loc] : []))
+        .sort((a, b) => b.start.offset - a.start.offset);
 
-    if (!scriptContent && !scriptSetupContent) {
-        return code;
-    }
-
-    let transformedCode = code;
-
-    const replacer = (content: string) => {
-        // we pass the second argument as a function to avoid issues with the replacement string
-        // if string contained special groups (like $&, $`, $', $n, $<n>, etc.) this would produce invalid results
-        return transformedCode.replace(
-            content,
-            () => `\n${preprocessor(content, options)}\n`,
-        );
-    };
-
-    if (scriptContent) {
-        transformedCode = replacer(scriptContent);
-    }
-
-    if (scriptSetupContent) {
-        transformedCode = replacer(scriptSetupContent);
-    }
-
-    return transformedCode;
+    return blocks.reduce((code, { start, end }) => {
+        const content = code.slice(start.offset, end.offset);
+        return `${code.slice(0, start.offset)}\n${preprocessor(content, options)}\n${code.slice(end.offset)}`;
+    }, code);
 }
