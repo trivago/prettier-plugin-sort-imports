@@ -33,7 +33,8 @@
         "prettify": "prettier --write .",
         "format:check": "prettier --check .",
         "lint": "eslint .",
-        "smoke-test": "node scripts/smoke-test.mjs"
+        "smoke-test": "node scripts/smoke-test.mjs",
+        "ecosystem-test": "node scripts/ecosystem-test.mjs"
     },
     "keywords": [
         "prettier",
