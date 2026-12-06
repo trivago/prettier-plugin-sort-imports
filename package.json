@@ -5,11 +5,17 @@
     "main": "lib/src/index.js",
     "files": [
         "lib",
-        "types",
         "CHANGELOG.md"
     ],
     "type": "module",
-    "types": "types/index.d.ts",
+    "types": "lib/src/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./lib/src/index.d.ts",
+            "default": "./lib/src/index.js"
+        },
+        "./package.json": "./package.json"
+    },
     "repository": {
         "url": "https://github.com/trivago/prettier-plugin-sort-imports",
         "type": "git"
@@ -71,7 +77,7 @@
     },
     "peerDependencies": {
         "@vue/compiler-sfc": "3.x",
-        "prettier": "2.x - 3.x",
+        "prettier": "3.x",
         "prettier-plugin-ember-template-tag": ">= 2.0.0",
         "prettier-plugin-svelte": "3.x",
         "svelte": "4.x || 5.x"

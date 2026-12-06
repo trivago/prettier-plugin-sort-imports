@@ -3,7 +3,7 @@ import {
     chunkSideOtherNode,
     newLineNode,
 } from '../constants.js';
-import { GetSortedNodes, ImportChunk, ImportOrLine } from '../types';
+import { GetSortedNodes, ImportChunk, ImportOrLine } from '../types.js';
 import { adjustCommentsOnSortedNodes } from './adjust-comments-on-sorted-nodes.js';
 import { getSortedNodesByImportOrder } from './get-sorted-nodes-by-import-order.js';
 

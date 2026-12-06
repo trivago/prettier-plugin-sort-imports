@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { shouldSkipFile } from '../should-skip-file';
+import { shouldSkipFile } from '../should-skip-file.js';
 
 describe('shouldSkipFile', () => {
     it('should return false when skipPatterns is empty', () => {

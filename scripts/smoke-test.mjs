@@ -1,7 +1,8 @@
 /**
  * Smoke test for the published package: builds and packs the plugin, installs
  * the tarball into a fresh project the way a user would (with npm, outside
- * this workspace), and formats a file with it.
+ * this workspace), formats a file with it, and type-checks a TypeScript file
+ * that uses its exported types.
  *
  * Usage: node scripts/smoke-test.mjs [prettier version range, default "3"]
  */
@@ -53,9 +54,9 @@ const run = (cmd, args, cwd) => {
         return needsShell
             ? execSync(commandLine, options)
             : execFileSync(cmd, args, options);
-    } catch {
-        // the command's own error output was already printed (stderr is inherited)
-        fail(`command failed: ${cmd} ${args.join(' ')}`);
+    } catch (error) {
+        // stderr is inherited; stdout (where tsc reports errors) is captured
+        fail(`command failed: ${cmd} ${args.join(' ')}\n${error.stdout ?? ''}`);
     }
 };
 
@@ -73,12 +74,19 @@ try {
     const unexpected = packedFiles.filter(
         (file) =>
             file.includes('__tests__') ||
-            !/^(lib\/|types\/|package\.json$|README\.md$|LICENSE$|CHANGELOG\.md$)/.test(
+            !/^(lib\/|package\.json$|README\.md$|LICENSE$|CHANGELOG\.md$)/.test(
                 file,
             ),
     );
     if (unexpected.length > 0) {
         fail(`unexpected files in package:\n  ${unexpected.join('\n  ')}`);
+    }
+    // the "types" entry in package.json must point at a packed file
+    const missing = ['lib/src/index.js', 'lib/src/index.d.ts'].filter(
+        (file) => !packedFiles.includes(file),
+    );
+    if (missing.length > 0) {
+        fail(`missing files in package: ${missing.join(', ')}`);
     }
     console.log(`✓ package contains ${packedFiles.length} expected files`);
 
@@ -154,6 +162,55 @@ try {
         );
     }
     console.log(`✓ imports sorted with prettier ${installedPrettier}`);
+
+    // 4. Type-check a TypeScript file that uses the package's types the way a
+    //    user would, with the repository's TypeScript.
+    fs.writeFileSync(
+        path.join(workDir, 'consumer.ts'),
+        [
+            "import plugin, { type ImportOrderParserPlugin, type PluginConfig, type PrettierConfig } from '@trivago/prettier-plugin-sort-imports';",
+            "import type { Plugin } from 'prettier';",
+            '',
+            'export const asPlugin: Plugin = plugin;',
+            "export const parserPlugins: ImportOrderParserPlugin[] = ['typescript', 'jsx', '[\"decorators\", { \"decoratorsBeforeExport\": true }]'];",
+            "export const pluginConfig: PluginConfig = { importOrder: ['^[./]'], importOrderParserPlugins: parserPlugins, importOrderImportAttributesKeyword: 'assert' };",
+            'export const prettierConfig: PrettierConfig = { ...pluginConfig, semi: false };',
+            'export const removedValue: PluginConfig = {',
+            '    importOrder: [],',
+            '    // @ts-expect-error "with-legacy" is not a valid value',
+            "    importOrderImportAttributesKeyword: 'with-legacy',",
+            '};',
+            '',
+        ].join('\n'),
+    );
+    const tsc = path.join(repoRoot, 'node_modules', 'typescript', 'bin', 'tsc');
+    const resolutions = [
+        ['nodenext', 'nodenext'],
+        ['esnext', 'bundler'],
+        ['commonjs', 'node10'],
+    ];
+    for (const [module, moduleResolution] of resolutions) {
+        run(
+            process.execPath,
+            [
+                tsc,
+                '--noEmit',
+                '--strict',
+                '--esModuleInterop',
+                '--target',
+                'es2022',
+                '--module',
+                module,
+                '--moduleResolution',
+                moduleResolution,
+                'consumer.ts',
+            ],
+            workDir,
+        );
+    }
+    console.log(
+        `✓ types check with ${resolutions.map(([, r]) => r).join(', ')} resolution`,
+    );
 } catch (error) {
     console.error(`✗ ${error.message}`);
     process.exitCode = 1;
