@@ -2,7 +2,7 @@
 
 
 ---
-### 7.0.0 (unreleased)
+### 7.0.0
 
 See the [migration guide](./docs/MIGRATION.md).
 
