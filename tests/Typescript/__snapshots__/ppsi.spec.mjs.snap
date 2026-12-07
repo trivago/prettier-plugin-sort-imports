@@ -1,5 +1,21 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`declaration-file.d.ts - typescript-verify > declaration-file.d.ts 1`] = `
+import type { Storage } from './fs/storage.js';
+import type { EditorView } from 'codemirror';
+
+export declare function start(view: EditorView): Storage;
+export const version: string;
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import type { EditorView } from "codemirror";
+
+import type { Storage } from "./fs/storage.js";
+
+export declare function start(view: EditorView): Storage;
+export const version: string;
+
+`;
+
 exports[`imports-with-comments.ts - typescript-verify > imports-with-comments.ts 1`] = `
 import z from 'z';
 import { isEmpty } from "lodash-es";
