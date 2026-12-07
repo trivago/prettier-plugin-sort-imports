@@ -11,14 +11,15 @@
     },
     "homepage": "https://github.com/trivago/prettier-plugin-sort-imports#readme",
     "scripts": {
-        "prepare": "yarn run compile",
+        "prepare": "pnpm run compile",
         "compile": "tsc",
-        "preexample": "yarn run compile",
-        "example": "prettier --config ./examples/.prettierrc",
+        "preexample": "pnpm run compile",
+        "example": "prettier --config ./examples/.prettierrc --ignore-path=",
         "test": "vitest run",
         "type-check": "tsc --noEmit",
-        "prepublishOnly": "npm run compile && npm run test",
-        "prettify": "yarn prettier --write ."
+        "prepublishOnly": "pnpm run compile && pnpm run test",
+        "prettify": "prettier --write .",
+        "format:check": "prettier --check ."
     },
     "keywords": [
         "prettier",
@@ -67,6 +68,7 @@
         "prettier-plugin-svelte": "3.x",
         "svelte": "4.x || 5.x"
     },
+    "packageManager": "pnpm@11.21.0",
     "engines": {
         "node": ">= 20"
     },

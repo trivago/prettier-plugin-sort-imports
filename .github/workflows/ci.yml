@@ -1,15 +1,42 @@
 name: ci
-on: [push, pull_request]
+on:
+  push:
+    branches: [main]
+  pull_request:
+
 jobs:
-  build:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # pnpm version comes from the packageManager field in package.json
+      - uses: pnpm/action-setup@v6
+        with:
+          standalone: true
+          cache: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.x
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm type-check
+      - run: pnpm format:check
+      - run: pnpm compile
+
+  test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
         node: [20.x, 22.x, 24.x]
     steps:
       - uses: actions/checkout@v4
+      # standalone pnpm bundles its own Node.js, so pnpm 11 (Node >= 22.13)
+      # still runs on the Node 20 leg of the matrix
+      - uses: pnpm/action-setup@v6
+        with:
+          standalone: true
+          cache: true
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - run: yarn --immutable
-      - run: yarn test
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
