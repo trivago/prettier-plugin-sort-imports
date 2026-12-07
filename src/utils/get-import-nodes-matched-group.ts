@@ -42,6 +42,7 @@ export const compileImportOrder = (
             } catch (error) {
                 throw new Error(
                     `Invalid regular expression in importOrder: "${group}". ${(error as Error).message}`,
+                    { cause: error },
                 );
             }
         }),

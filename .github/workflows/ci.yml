@@ -19,6 +19,7 @@ jobs:
           node-version: 24.x
       - run: pnpm install --frozen-lockfile
       - run: pnpm type-check
+      - run: pnpm lint
       - run: pnpm format:check
       - run: pnpm compile
       # install the packed tarball into a fresh project and format a file,
