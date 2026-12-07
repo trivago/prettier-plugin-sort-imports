@@ -2,7 +2,7 @@
 
 
 ---
-### 6.1.0 (unreleased)
+### 6.1.0
 
 #### Formatting changes you may see
 These are bug fixes, but they can change files that were already formatted with 6.0:
