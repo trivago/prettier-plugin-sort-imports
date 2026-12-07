@@ -8,19 +8,23 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # pnpm version comes from the packageManager field in package.json
       - uses: pnpm/action-setup@v6
         with:
           standalone: true
           cache: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 24.x
       - run: pnpm install --frozen-lockfile
       - run: pnpm type-check
       - run: pnpm format:check
       - run: pnpm compile
+      # install the packed tarball into a fresh project and format a file,
+      # with the newest and the oldest Prettier the peer range allows
+      - run: pnpm smoke-test
+      - run: pnpm smoke-test 3.0.0
 
   test:
     runs-on: ubuntu-latest
@@ -28,14 +32,14 @@ jobs:
       matrix:
         node: [20.x, 22.x, 24.x]
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       # standalone pnpm bundles its own Node.js, so pnpm 11 (Node >= 22.13)
       # still runs on the Node 20 leg of the matrix
       - uses: pnpm/action-setup@v6
         with:
           standalone: true
           cache: true
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
       - run: pnpm install --frozen-lockfile
