@@ -2,11 +2,15 @@
 
 
 ---
+### 6.1.2
+
+#### Bug fixes
+- **Allow `prettier-plugin-svelte` 4.x** [#426](https://github.com/trivago/prettier-plugin-sort-imports/pull/426) by [@NginxL](https://github.com/NginxL) - The optional peer range is now `3.x || 4.x`, so projects on 4.x no longer get an unmet peer dependency warning. It was listed under 6.1.1 by mistake: 6.1.1 still declares `3.x`.
+
 ### 6.1.1
 
 #### Bug fixes
 - **`<BUILTIN_MODULES>` recognises prefix-only built-ins on Node 20 and 22** [#418](https://github.com/trivago/prettier-plugin-sort-imports/pull/418) by [@tlq5l](https://github.com/tlq5l) - Modules that only exist with the `node:` prefix, such as `node:test` and `node:test/reporters`, were sorted as third-party modules on Node versions before 23.5.
-- **Allow `prettier-plugin-svelte` 4.x** [#426](https://github.com/trivago/prettier-plugin-sort-imports/pull/426) by [@NginxL](https://github.com/NginxL) - The optional peer range is now `3.x || 4.x`, so projects on 4.x no longer get an unmet peer dependency warning.
 
 #### Chores
 - **Fix the formatting of a note in the README** [#403](https://github.com/trivago/prettier-plugin-sort-imports/pull/403) by [@WuMingDao](https://github.com/WuMingDao)
