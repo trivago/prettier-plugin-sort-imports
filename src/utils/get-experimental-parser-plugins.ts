@@ -19,10 +19,11 @@ export const getExperimentalParserPlugins = (
                 plugin = JSON.parse(
                     pluginNameOrJson,
                 ) as ParserPluginWithOptions;
-            } catch (e) {
+            } catch (error) {
                 throw Error(
                     'Invalid JSON in importOrderParserPlugins: ' +
                         pluginNameOrJson,
+                    { cause: error },
                 );
             }
         } else {
