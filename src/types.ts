@@ -20,6 +20,7 @@ export type GetSortedNodes = (
         | 'importOrderSortSpecifiers'
         | 'importOrderSortByLength'
         | 'importOrderSideEffects'
+        | 'importOrderMergeDuplicateImports'
     >,
 ) => ImportOrLine[];
 
