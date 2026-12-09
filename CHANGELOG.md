@@ -2,6 +2,79 @@
 
 
 ---
+### 6.1.0
+
+#### Formatting changes you may see
+These are bug fixes, but they can change files that were already formatted with 6.0:
+- With the `babel-ts`, `babel-flow`, `acorn`, `espree` or `meriyah` parsers, imports are now sorted. Before, they were left as they were.
+- With `importOrderParserPlugins` left at its default, files with decorators or `<T>value` type assertions are sorted, and so are files with Flow syntax. Before, formatting such files failed until the option was set. If you set the option to exactly `["typescript", "jsx"]`, it is treated as the default.
+- In Ember `.gjs`/`.gts` files, header comments and directives (such as `"use strict"`) stay above the imports.
+- With `importOrderSortByLength`, imports of the same length that differ only in case are ordered like the rest of the plugin, following `importOrderCaseInsensitive`: with `false`, `./B` comes before `./a`.
+- An `import` inside a block or inside a Flow `declare module` stays where it is. Before, it was moved to the top of the file.
+
+#### Bug fixes
+- **Sort imports with the `babel-ts`, `babel-flow`, `acorn`, `espree` and `meriyah` parsers** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427) - These parsers left imports unsorted.
+- **Flow files and decorators work without `importOrderParserPlugins`** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427) - With the option left at its default, the plugin also enables Babel's `decorators` and `decoratorAutoAccessors` plugins, and code that does not parse that way is parsed again without `jsx` (for `<T>value`) and then as Flow. Before, decorators, such assertions and Flow syntax such as `?string` made formatting fail until the option was set.
+- **Svelte: replace script blocks by offset** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427) - An instance script before a module script failed to format, and `$&` or `$'` in an import path corrupted the script.
+- **Vue: replace script blocks by offset** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427) - When the script's text also appeared in the template, the template was rewritten instead.
+- **Sort only top-level imports** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427) - An import inside a block or a Flow `declare module` was moved to the top of the file, and duplicate declarations made formatting throw.
+- **Ember: keep header comments and directives above the imports** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427)
+- **Ember: ignore `import` lines inside `<template>` blocks** [#430](https://github.com/trivago/prettier-plugin-sort-imports/pull/430) - An `import` line in a code sample inside a template was moved to the top of the file, or made formatting fail with a duplicate declaration.
+- **`importOrderSortByLength` respects `importOrderCaseInsensitive`** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427) - Same-length paths that differ only in case may sort differently.
+- **Clearer error for an invalid `importOrder` pattern** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427) - The message now names `importOrder`.
+- **Stop publishing tests and dev files** [#424](https://github.com/trivago/prettier-plugin-sort-imports/pull/424)
+
+#### Performance improvements
+- **Load `svelte/compiler` and `@vue/compiler-sfc` on first use** [#428](https://github.com/trivago/prettier-plugin-sort-imports/pull/428) - Runs that format no `.svelte` or `.vue` files don't load them.
+- **Skip code without imports** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427) - Code that does not contain `import` is no longer parsed by the plugin.
+- **Vue: no source maps** [#428](https://github.com/trivago/prettier-plugin-sort-imports/pull/428) - `.vue` files are read without building source maps.
+- **Compile `importOrder` patterns once per sort** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427)
+- **Find imports without walking the whole file** [#427](https://github.com/trivago/prettier-plugin-sort-imports/pull/427) - Most of the time the plugin added to formatting a large file went into this walk.
+
+#### Refactoring
+- **Drop `lodash-es`; no shared natural-sort state; no type casts** [#428](https://github.com/trivago/prettier-plugin-sort-imports/pull/428)
+- **Migrate to pnpm; CI runs type-check, lint, format check, build and a package smoke test** [#423](https://github.com/trivago/prettier-plugin-sort-imports/pull/423), [#424](https://github.com/trivago/prettier-plugin-sort-imports/pull/424), [#428](https://github.com/trivago/prettier-plugin-sort-imports/pull/428)
+
+### 6.0.3
+
+#### Bug fixes
+- **Update dependencies to resolve npm audit findings** [#416](https://github.com/trivago/prettier-plugin-sort-imports/pull/416) by [@szanuje](https://github.com/szanuje)
+
+### 6.0.2
+
+#### Bug fixes
+- **Fix recognising mandatory prefix built-in imports** [#389](https://github.com/trivago/prettier-plugin-sort-imports/pull/389) by [@TomFryersMidsummer](https://github.com/TomFryersMidsummer) - Fixed detection of Node.js built-in modules that are only accessible with the `node:` prefix (like `node:test`, `node:sqlite`) to be correctly recognized when using `<BUILTIN_MODULES>` placeholder
+
+### 6.0.1
+
+#### Bug fixes
+- **Fix Svelte export snippet parsing** [#390](https://github.com/trivago/prettier-plugin-sort-imports/issues/390) - Fixed by adding support for new Svelte snippet syntax
+
+### 6.0.0
+
+#### Breaking Changes
+- **Switch to ESM** [#366](https://github.com/trivago/prettier-plugin-sort-imports/pull/366) by [@RobbieTheWagner](https://github.com/RobbieTheWagner) - The plugin now uses ES modules instead of CommonJS
+- **Require Node >= 20.x** [#367](https://github.com/trivago/prettier-plugin-sort-imports/pull/367) by [@RobbieTheWagner](https://github.com/RobbieTheWagner) - Drop support for Node.js versions below 20
+- **Switch to vitest** [#370](https://github.com/trivago/prettier-plugin-sort-imports/pull/370) by [@RobbieTheWagner](https://github.com/RobbieTheWagner) - Replaced Jest with Vitest for better ESM support
+
+#### New features
+- **Ember.js gjs/gts support** [#377](https://github.com/trivago/prettier-plugin-sort-imports/pull/377) by [@NullVoxPopuli](https://github.com/NullVoxPopuli) and [@RobbieTheWagner](https://github.com/RobbieTheWagner) - Add support for Ember.js gjs/gts file formats with namespace and named type imports
+- **`<BUILTIN_MODULES>` placeholder** [#381](https://github.com/trivago/prettier-plugin-sort-imports/pull/381) by [@sdotson](https://github.com/sdotson) - Add support for sorting Node.js builtin modules to a specific position using `<BUILTIN_MODULES>` placeholder in `importOrder`
+- **`<SEPARATOR>` placeholder** [#339](https://github.com/trivago/prettier-plugin-sort-imports/pull/339) - Add `<SEPARATOR>` keyword for fine-grained control over import group separation when `importOrderSeparation` is enabled
+- **Sort by length option** [#224](https://github.com/trivago/prettier-plugin-sort-imports/pull/224) by [@KLewin23](https://github.com/KLewin23) - Add option to sort imports by import statement length
+- **`importOrderExclude` option** [#384](https://github.com/trivago/prettier-plugin-sort-imports/pull/384) by [@RyderKishan](https://github.com/RyderKishan) - Add support for excluding specific files from import sorting using glob patterns
+- **Expand `sort-imports-ignore` detection** [#358](https://github.com/trivago/prettier-plugin-sort-imports/pull/358) by [@ckwalsh](https://github.com/ckwalsh) - Improved detection of `sort-imports-ignore` comments throughout the file, not just at line 1
+
+#### Performance improvements
+- **Improve `removeNodesFromOriginalCode()` performance** [#356](https://github.com/trivago/prettier-plugin-sort-imports/pull/356) by [@ckwalsh](https://github.com/ckwalsh) - Replace RegExp logic with string slices for better performance
+
+#### Refactoring
+- **Stop rerendering directives** [#357](https://github.com/trivago/prettier-plugin-sort-imports/pull/357) by [@ckwalsh](https://github.com/ckwalsh) - Inject imports instead of re-rendering directives to better preserve whitespace and reduce formatting conflicts
+- **Stop ignoring exceptions in snapshot tests** [#355](https://github.com/trivago/prettier-plugin-sort-imports/pull/355) by [@ckwalsh](https://github.com/ckwalsh) - Improve test reliability by properly handling exceptions
+
+#### Chores
+- Add pnpm install command to README [#361](https://github.com/trivago/prettier-plugin-sort-imports/pull/361) - Document pnpm installation option
+
 ### 5.2.2
 - Update packages and pin babel/types [#343](https://github.com/trivago/prettier-plugin-sort-imports/pull/343) by [@byara](https://github.com/byara)
 

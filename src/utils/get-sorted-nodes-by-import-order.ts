@@ -1,11 +1,15 @@
-import { clone } from 'lodash';
-
-import { THIRD_PARTY_MODULES_SPECIAL_WORD, newLineNode } from '../constants';
-import { naturalSort } from '../natural-sort';
+import {
+    SEPARATOR_SPECIAL_WORD,
+    THIRD_PARTY_MODULES_SPECIAL_WORD,
+    newLineNode,
+} from '../constants.js';
 import { GetSortedNodes, ImportGroups, ImportOrLine } from '../types';
-import { getImportNodesMatchedGroup } from './get-import-nodes-matched-group';
-import { getSortedImportSpecifiers } from './get-sorted-import-specifiers';
-import { getSortedNodesGroup } from './get-sorted-nodes-group';
+import {
+    compileImportOrder,
+    getImportNodesMatchedGroup,
+} from './get-import-nodes-matched-group.js';
+import { getSortedImportSpecifiers } from './get-sorted-import-specifiers.js';
+import { getSortedNodesGroup } from './get-sorted-nodes-group.js';
 
 /**
  * This function returns the given nodes, sorted in the order as indicated by
@@ -15,16 +19,16 @@ import { getSortedNodesGroup } from './get-sorted-nodes-group';
  * @param options Options to influence the behavior of the sorting algorithm.
  */
 export const getSortedNodesByImportOrder: GetSortedNodes = (nodes, options) => {
-    naturalSort.insensitive = options.importOrderCaseInsensitive;
-
     let { importOrder } = options;
     const {
+        importOrderCaseInsensitive,
+        importOrderSortByLength,
         importOrderSeparation,
         importOrderSortSpecifiers,
         importOrderGroupNamespaceSpecifiers,
     } = options;
 
-    const originalNodes = nodes.map(clone);
+    const originalNodes = nodes.map((node) => ({ ...node }));
     const finalNodes: ImportOrLine[] = [];
 
     if (!importOrder.includes(THIRD_PARTY_MODULES_SPECIAL_WORD)) {
@@ -39,37 +43,48 @@ export const getSortedNodesByImportOrder: GetSortedNodes = (nodes, options) => {
         {},
     );
 
-    const importOrderWithOutThirdPartyPlaceholder = importOrder.filter(
-        (group) => group !== THIRD_PARTY_MODULES_SPECIAL_WORD,
-    );
-
+    const importOrderMatchers = compileImportOrder(importOrder);
     for (const node of originalNodes) {
         const matchedGroup = getImportNodesMatchedGroup(
             node,
-            importOrderWithOutThirdPartyPlaceholder,
+            importOrderMatchers,
         );
         importOrderGroups[matchedGroup].push(node);
     }
 
+    const hasUserProvidedSeparators = options.importOrder.includes(
+        SEPARATOR_SPECIAL_WORD,
+    );
+    let safeToAddNewLine = false;
     for (const group of importOrder) {
         const groupNodes = importOrderGroups[group];
 
+        if (
+            importOrderSeparation &&
+            group === SEPARATOR_SPECIAL_WORD &&
+            safeToAddNewLine
+        ) {
+            finalNodes.push(newLineNode);
+        }
         if (groupNodes.length === 0) continue;
 
         const sortedInsideGroup = getSortedNodesGroup(groupNodes, {
+            importOrderCaseInsensitive,
             importOrderGroupNamespaceSpecifiers,
+            importOrderSortByLength,
         });
 
         // Sort the import specifiers
         if (importOrderSortSpecifiers) {
             sortedInsideGroup.forEach((node) =>
-                getSortedImportSpecifiers(node),
+                getSortedImportSpecifiers(node, importOrderCaseInsensitive),
             );
         }
 
         finalNodes.push(...sortedInsideGroup);
+        safeToAddNewLine = true;
 
-        if (importOrderSeparation) {
+        if (importOrderSeparation && !hasUserProvidedSeparators) {
             finalNodes.push(newLineNode);
         }
     }

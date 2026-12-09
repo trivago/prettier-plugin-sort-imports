@@ -1,17 +1,32 @@
+import type { Options } from 'prettier';
+import { parsers as acornParsers } from 'prettier/plugins/acorn';
 import { parsers as babelParsers } from 'prettier/plugins/babel';
 import { parsers as flowParsers } from 'prettier/plugins/flow';
 import { parsers as htmlParsers } from 'prettier/plugins/html';
+import { parsers as meriyahParsers } from 'prettier/plugins/meriyah';
 import { parsers as typescriptParsers } from 'prettier/plugins/typescript';
 
-import { defaultPreprocessor } from './preprocessors/default-processor';
-import { sveltePreprocessor } from './preprocessors/svelte-preprocessor';
-import { vuePreprocessor } from './preprocessors/vue-preprocessor';
-import type { Options } from 'prettier';
-import { createSvelteParsers } from './utils/create-svelte-parsers';
+import { defaultPreprocessor } from './preprocessors/default-processor.js';
+import { emberPreprocessor } from './preprocessors/ember-preprocessor.js';
+import { createSveltePreprocessor } from './preprocessors/svelte-preprocessor.js';
+import { vuePreprocessor } from './preprocessors/vue-preprocessor.js';
+import { loadPrettierPlugin } from './utils/load-prettier-plugin.js';
 
-const svelteParsers = createSvelteParsers();
+const emberParser = (
+    await loadPrettierPlugin('prettier-plugin-ember-template-tag')
+)?.parsers?.['ember-template-tag'];
+const svelteParser = (await loadPrettierPlugin('prettier-plugin-svelte'))
+    ?.parsers?.svelte;
 
 const options: Options = {
+    importOrderExclude: {
+        type: 'path',
+        category: 'Global',
+        array: true,
+        default: [{ value: [] }],
+        description:
+            'Provide a list of glob patterns to exclude from import sorting.',
+    },
     importOrder: {
         type: 'path',
         category: 'Global',
@@ -53,6 +68,23 @@ const options: Options = {
         default: false,
         description: 'Should specifiers be sorted?',
     },
+    importOrderSortByLength: {
+        type: 'choice',
+        category: 'Global',
+        default: null,
+        choices: [
+            { value: 'asc', description: 'will sort from shortest to longest' },
+            {
+                value: 'desc',
+                description: 'will sort from longest to shortest',
+            },
+            {
+                value: null,
+                description: 'will disable sorting based on length',
+            },
+        ],
+        description: 'Should imports be sorted by their string length',
+    },
     importOrderSideEffects: {
         type: 'boolean',
         category: 'Global',
@@ -67,10 +99,18 @@ const options: Options = {
     },
 };
 
-module.exports = {
+export default {
     parsers: {
         babel: {
             ...babelParsers.babel,
+            preprocess: defaultPreprocessor,
+        },
+        'babel-flow': {
+            ...babelParsers['babel-flow'],
+            preprocess: defaultPreprocessor,
+        },
+        'babel-ts': {
+            ...babelParsers['babel-ts'],
             preprocess: defaultPreprocessor,
         },
         flow: {
@@ -81,15 +121,35 @@ module.exports = {
             ...typescriptParsers.typescript,
             preprocess: defaultPreprocessor,
         },
+        acorn: {
+            ...acornParsers.acorn,
+            preprocess: defaultPreprocessor,
+        },
+        espree: {
+            ...acornParsers.espree,
+            preprocess: defaultPreprocessor,
+        },
+        meriyah: {
+            ...meriyahParsers.meriyah,
+            preprocess: defaultPreprocessor,
+        },
         vue: {
             ...htmlParsers.vue,
             preprocess: vuePreprocessor,
         },
-        ...(svelteParsers.parsers
+        ...(svelteParser
             ? {
                   svelte: {
-                      ...svelteParsers.parsers.svelte,
-                      preprocess: sveltePreprocessor,
+                      ...svelteParser,
+                      preprocess: createSveltePreprocessor(svelteParser),
+                  },
+              }
+            : {}),
+        ...(emberParser
+            ? {
+                  'ember-template-tag': {
+                      ...emberParser,
+                      preprocess: emberPreprocessor,
                   },
               }
             : {}),

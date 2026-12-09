@@ -1,39 +1,22 @@
 import { ParseResult } from '@babel/parser';
-import traverse, { NodePath } from '@babel/traverse';
-import {
-    Directive,
-    File,
-    ImportDeclaration,
-} from '@babel/types';
+import { File, ImportDeclaration } from '@babel/types';
 
+/**
+ * Returns the import declarations to sort and where to inject them.
+ *
+ * Only the top level of the program is read. An import anywhere else is left
+ * where it is: inside a `declare module` it belongs to that module, and inside
+ * a block it is invalid code the parser recovered from.
+ */
 export function extractASTNodes(ast: ParseResult<File>) {
-    const importNodes: ImportDeclaration[] = [];
-    const directives: Directive[] = [];
-    traverse(ast, {
-        Directive(path: NodePath<Directive>) {
-            // Only capture directives if they are at the top scope of the source
-            // and their previous siblings are all directives
-            if (
-                path.parent.type === 'Program' &&
-                path.getAllPrevSiblings().every((s) => {
-                    return s.type === 'Directive';
-                })
-            ) {
-                directives.push(path.node);
-
-                // Trailing comments probably shouldn't be attached to the directive
-                path.node.trailingComments = null;
-            }
-        },
-
-        ImportDeclaration(path: NodePath<ImportDeclaration>) {
-            const tsModuleParent = path.findParent((p) =>
-                p.isTSModuleDeclaration(),
-            );
-            if (!tsModuleParent) {
-                importNodes.push(path.node);
-            }
-        },
-    });
-    return { importNodes, directives };
+    const { body } = ast.program;
+    const importNodes = body.filter(
+        (node): node is ImportDeclaration => node.type === 'ImportDeclaration',
+    );
+    // Imports are injected before the first node of the body and its
+    // comments, which skips InterpreterDirective and Directive nodes. With an
+    // empty body there are no imports to inject, so 0 is never used.
+    const first = body[0];
+    const injectIdx = first?.leadingComments?.[0]?.start ?? first?.start ?? 0;
+    return { importNodes, injectIdx };
 }

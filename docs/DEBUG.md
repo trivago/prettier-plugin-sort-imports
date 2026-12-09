@@ -4,24 +4,24 @@
 
 ### How to run example in the repository ?
 ```shell
-yarn run example examples/example.ts --config .prettierrc
+pnpm run example examples/example.ts --config .prettierrc
 ```
 
 ### How to debug the plugin using node `debugger` ?
 You can set a `debugger` anywhere in the code and then use following command:
 ```shell
-yarn run compile && node --inspect-brk ./node_modules/.bin/prettier --config .prettierrc --plugin lib/src/index.js examples/example.ts
+pnpm run compile && node --inspect-brk ./node_modules/prettier/bin/prettier.cjs --config .prettierrc --plugin lib/src/index.js --ignore-path= examples/example.ts
 ```
 
 ### How to debug the unit test using `debugger` ?
 You can set a `debugger` anywhere in the code and then use following command:
 
 ```shell
-node --inspect-brk ./node_modules/.bin/jest -i 
+pnpm exec vitest run --inspect-brk --no-file-parallelism
 ```
 Or, to debug a single unit test file
 ```shell
- node --inspect-brk ./node_modules/.bin/jest -i <name-or-relative-path-of-the-file-file>
+pnpm exec vitest run --inspect-brk --no-file-parallelism <name-or-relative-path-of-the-file>
 ```
 
 ### How to run prettier in any codebase using the plugin ?
