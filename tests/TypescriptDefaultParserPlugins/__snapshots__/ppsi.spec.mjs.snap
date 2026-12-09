@@ -1,0 +1,24 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`type-assertion.ts - typescript-verify > type-assertion.ts 1`] = `
+import sameLevelRelativePath from "./sameLevelRelativePath";
+import thirdParty from "third-party";
+import abc from "@core/abc";
+
+const count = <number>thirdParty;
+const label = <string>(<unknown>abc);
+
+export { count, label, sameLevelRelativePath };
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import thirdParty from "third-party";
+
+import abc from "@core/abc";
+
+import sameLevelRelativePath from "./sameLevelRelativePath";
+
+const count = <number>thirdParty;
+const label = <string>(<unknown>abc);
+
+export { count, label, sameLevelRelativePath };
+
+`;

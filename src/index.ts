@@ -1,18 +1,22 @@
 import type { Options } from 'prettier';
+import { parsers as acornParsers } from 'prettier/plugins/acorn';
 import { parsers as babelParsers } from 'prettier/plugins/babel';
 import { parsers as flowParsers } from 'prettier/plugins/flow';
 import { parsers as htmlParsers } from 'prettier/plugins/html';
+import { parsers as meriyahParsers } from 'prettier/plugins/meriyah';
 import { parsers as typescriptParsers } from 'prettier/plugins/typescript';
 
 import { defaultPreprocessor } from './preprocessors/default-processor.js';
 import { emberPreprocessor } from './preprocessors/ember-preprocessor.js';
-import { sveltePreprocessor } from './preprocessors/svelte-preprocessor.js';
+import { createSveltePreprocessor } from './preprocessors/svelte-preprocessor.js';
 import { vuePreprocessor } from './preprocessors/vue-preprocessor.js';
-import { createEmberParsers } from './utils/create-ember-parsers.js';
-import { createSvelteParsers } from './utils/create-svelte-parsers.js';
+import { loadPrettierPlugin } from './utils/load-prettier-plugin.js';
 
-const emberParsers = await createEmberParsers();
-const svelteParsers = await createSvelteParsers();
+const emberParser = (
+    await loadPrettierPlugin('prettier-plugin-ember-template-tag')
+)?.parsers?.['ember-template-tag'];
+const svelteParser = (await loadPrettierPlugin('prettier-plugin-svelte'))
+    ?.parsers?.svelte;
 
 const options: Options = {
     importOrderExclude: {
@@ -101,6 +105,14 @@ export default {
             ...babelParsers.babel,
             preprocess: defaultPreprocessor,
         },
+        'babel-flow': {
+            ...babelParsers['babel-flow'],
+            preprocess: defaultPreprocessor,
+        },
+        'babel-ts': {
+            ...babelParsers['babel-ts'],
+            preprocess: defaultPreprocessor,
+        },
         flow: {
             ...flowParsers.flow,
             preprocess: defaultPreprocessor,
@@ -109,22 +121,34 @@ export default {
             ...typescriptParsers.typescript,
             preprocess: defaultPreprocessor,
         },
+        acorn: {
+            ...acornParsers.acorn,
+            preprocess: defaultPreprocessor,
+        },
+        espree: {
+            ...acornParsers.espree,
+            preprocess: defaultPreprocessor,
+        },
+        meriyah: {
+            ...meriyahParsers.meriyah,
+            preprocess: defaultPreprocessor,
+        },
         vue: {
             ...htmlParsers.vue,
             preprocess: vuePreprocessor,
         },
-        ...(svelteParsers.parsers
+        ...(svelteParser
             ? {
                   svelte: {
-                      ...svelteParsers.parsers.svelte,
-                      preprocess: sveltePreprocessor,
+                      ...svelteParser,
+                      preprocess: createSveltePreprocessor(svelteParser),
                   },
               }
             : {}),
-        ...(emberParsers.parsers
+        ...(emberParser
             ? {
                   'ember-template-tag': {
-                      ...emberParsers.parsers['ember-template-tag'],
+                      ...emberParser,
                       preprocess: emberPreprocessor,
                   },
               }

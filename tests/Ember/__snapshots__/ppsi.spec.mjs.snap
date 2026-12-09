@@ -1,5 +1,152 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`directive.gjs - ember-template-tag-verify > directive.gjs 1`] = `
+"use strict";
+import b from "./b";
+import a from "@core/a";
+import z from "z";
+
+<template>hi</template>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+"use strict";
+import z from "z";
+
+import a from "@core/a";
+
+import b from "./b";
+
+<template>hi</template>
+
+`;
+
+exports[`duplicate-import-in-template.gts - ember-template-tag-verify > duplicate-import-in-template.gts 1`] = `
+import { Highlighted } from './highlighted';
+import type { TOC } from '@ember/component/template-only';
+
+const Docs: TOC<{}> = <template>
+  <Highlighted
+    @code="import { module } from 'qunit';
+import { setupCompiler } from 'ember-repl/test-support';
+setupCompiler(hooks);"
+  />
+  <Highlighted
+    @code="import { test } from 'qunit';
+import { setupCompiler } from 'ember-repl/test-support';
+setupCompiler(hooks);"
+  />
+</template>;
+
+export default Docs;
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import type { TOC } from "@ember/component/template-only";
+
+import { Highlighted } from "./highlighted";
+
+const Docs: TOC<{}> = <template>
+    <Highlighted
+        @code="import { module } from 'qunit';
+import { setupCompiler } from 'ember-repl/test-support';
+setupCompiler(hooks);"
+    />
+    <Highlighted
+        @code="import { test } from 'qunit';
+import { setupCompiler } from 'ember-repl/test-support';
+setupCompiler(hooks);"
+    />
+</template>;
+
+export default Docs;
+
+`;
+
+exports[`header-comment.gjs - ember-template-tag-verify > header-comment.gjs 1`] = `
+// Copyright header: stays at the top
+import b from "./b";
+import a from "@core/a";
+import z from "z";
+
+const greeting = "hi";
+
+<template>{{greeting}}</template>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// Copyright header: stays at the top
+import z from "z";
+
+import a from "@core/a";
+
+import b from "./b";
+
+const greeting = "hi";
+
+<template>{{greeting}}</template>
+
+`;
+
+exports[`import-in-template-attribute.gjs - ember-template-tag-verify > import-in-template-attribute.gjs 1`] = `
+import { Highlighted } from './highlighted';
+import { on } from '@ember/modifier';
+
+<template>
+  <Highlighted
+    @code="import { module, test } from 'qunit';
+import { setupCompiler } from 'ember-repl/test-support';
+
+module('a scenario', function (hooks) {
+  setupCompiler(hooks);
+});"
+  />
+  <button {{on "click" this.go}}>Go</button>
+</template>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import { on } from "@ember/modifier";
+
+import { Highlighted } from "./highlighted";
+
+<template>
+    <Highlighted
+        @code="import { module, test } from 'qunit';
+import { setupCompiler } from 'ember-repl/test-support';
+
+module('a scenario', function (hooks) {
+  setupCompiler(hooks);
+});"
+    />
+    <button {{on "click" this.go}}>Go</button>
+</template>
+
+`;
+
+exports[`non-ascii-before-template.gjs - ember-template-tag-verify > non-ascii-before-template.gjs 1`] = `
+import { on } from '@ember/modifier';
+
+export const title = 'Grüße – 日本語 🎉 Grüße – 日本語 🎉 Grüße – 日本語 🎉 Grüße – 日本語 🎉';
+
+export const Title = <template><h1 {{on "click" this.go}}>{{title}}</h1></template>;
+import { tracked } from '@glimmer/tracking';
+import { Highlighted } from './highlighted';
+
+export class State {
+  @tracked value = Highlighted;
+}
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import { on } from "@ember/modifier";
+import { tracked } from "@glimmer/tracking";
+
+import { Highlighted } from "./highlighted";
+
+export const title =
+    "Grüße – 日本語 🎉 Grüße – 日本語 🎉 Grüße – 日本語 🎉 Grüße – 日本語 🎉";
+
+export const Title = <template>
+    <h1 {{on "click" this.go}}>{{title}}</h1>
+</template>;
+
+export class State {
+    @tracked value = Highlighted;
+}
+
+`;
+
 exports[`sfc.gjs - ember-template-tag-verify > sfc.gjs 1`] = `
 // I am top level comment in this file.
 import z from 'z';
@@ -29,6 +176,7 @@ export default class Foo extends Component {
     Top-level class template
   </template>
 }~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// I am top level comment in this file.
 import { action } from "@ember/object";
 import Component from "@glimmer/component";
 import thirdParty from "third-party";
@@ -47,8 +195,6 @@ import threeLevelRelativePath from "../../../threeLevelRelativePath";
 import twoLevelRelativePath from "../../twoLevelRelativePath";
 import oneLevelRelativePath from "../oneLevelRelativePath";
 import sameLevelRelativePath from "./sameLevelRelativePath";
-
-// I am top level comment in this file.
 
 const what = <template>Used as an expression</template>;
 
@@ -100,6 +246,7 @@ export default class Foo extends Component<FooSignature> {
     Top-level class template
   </template>
 }~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// I am top level comment in this file.
 import { action } from "@ember/object";
 import type RouterService from "@ember/routing/router-service";
 import Component from "@glimmer/component";
@@ -120,8 +267,6 @@ import threeLevelRelativePath from "../../../threeLevelRelativePath";
 import twoLevelRelativePath from "../../twoLevelRelativePath";
 import oneLevelRelativePath from "../oneLevelRelativePath";
 import sameLevelRelativePath from "./sameLevelRelativePath";
-
-// I am top level comment in this file.
 
 interface FooSignature {
     Args: {

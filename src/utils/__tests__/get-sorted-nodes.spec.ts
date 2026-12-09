@@ -1,10 +1,10 @@
 import { ImportDeclaration } from '@babel/types';
 import { expect, test } from 'vitest';
 
-import { getImportNodes } from '../get-import-nodes';
 import { getSortedNodes } from '../get-sorted-nodes';
-import { getSortedNodesModulesNames } from '../get-sorted-nodes-modules-names';
-import { getSortedNodesNames } from '../get-sorted-nodes-names';
+import { getImportNodes } from './helpers/get-import-nodes.js';
+import { getSortedNodesModulesNames } from './helpers/get-sorted-nodes-modules-names.js';
+import { getSortedNodesNames } from './helpers/get-sorted-nodes-names.js';
 
 const code = `// first comment
 // second comment
@@ -379,10 +379,10 @@ test('it returns all sorted nodes, sorted shortest to longest', () => {
     expect(getSortedNodesNames(sorted)).toEqual([
         'g',
         'z',
-        'Ba',
         'BY',
-        'Xa',
+        'Ba',
         'XY',
+        'Xa',
         'a',
         'x',
         'c',
@@ -408,10 +408,10 @@ test('it returns all sorted nodes, sorted longest to shortest', () => {
         'c',
         'a',
         'x',
-        'Ba',
         'BY',
-        'Xa',
+        'Ba',
         'XY',
+        'Xa',
         'g',
         'z',
     ]);

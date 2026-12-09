@@ -3,8 +3,8 @@ import { expect, test } from 'vitest';
 
 import { assembleUpdatedCode } from '../assemble-updated-code';
 import { getAllCommentsFromNodes } from '../get-all-comments-from-nodes';
-import { getImportNodes } from '../get-import-nodes';
 import { getSortedNodes } from '../get-sorted-nodes';
+import { getImportNodes } from './helpers/get-import-nodes.js';
 
 const code = `"use strict";
 // first comment
