@@ -1,0 +1,24 @@
+name: ecosystem
+# Formats pinned real repositories (React, Flow, Angular, Vue, Svelte, Ember)
+# with the built plugin and checks that it only reorders imports. It fetches
+# other repositories, so it runs weekly and on demand, not on every push.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 5 * * 1'
+
+jobs:
+  ecosystem:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+        with:
+          standalone: true
+          cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24.x
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm compile
+      - run: pnpm ecosystem-test
