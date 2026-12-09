@@ -2,7 +2,7 @@ import { ImportDeclaration } from '@babel/types';
 import { expect, test } from 'vitest';
 
 import { adjustCommentsOnSortedNodes } from '../adjust-comments-on-sorted-nodes';
-import { getImportNodes } from '../get-import-nodes';
+import { getImportNodes } from './helpers/get-import-nodes.js';
 
 function leadingComments(node: ImportDeclaration): string[] {
     return node.leadingComments?.map((c) => c.value) ?? [];

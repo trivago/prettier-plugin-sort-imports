@@ -4,3 +4,4 @@ examples/
 .github/
 docs/
 *.md
+pnpm-lock.yaml

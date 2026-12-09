@@ -195,6 +195,10 @@ A collection of plugins for babel parser. The plugin passes this list to babel p
 used in the file being formatted. The plugin uses prettier itself to figure out the parser it needs to use but if that fails,
 you can use this field to enforce the usage of the plugins' babel parser needs.
 
+When the option is left at its default, the plugin also enables the `decorators` and `decoratorAutoAccessors` plugins.
+Code that does not parse that way is parsed again without `jsx` (for a type assertion written as `<T>value`), and
+then with `flow` (with `all: true`) instead of `typescript`. A value you set yourself is used as it is.
+
 **To pass the plugins to babel parser**:
 
 ```
@@ -308,7 +312,7 @@ Having some trouble or an issue ? You can check [FAQ / Troubleshooting section](
 | ---------------------- | ------------------------ | ------------------------------------------------ |
 | JS with ES Modules     | ✅ Everything            | -                                                |
 | NodeJS with ES Modules | ✅ Everything            | -                                                |
-| Angular                | ✅ Everything            | Supported through `importOrderParserPlugins` API |
+| Angular                | ✅ Everything            | -                                                |
 | Ember                  | ✅ Everything            | `prettier-plugin-ember-template-tag` is required |
 | React                  | ✅ Everything            | -                                                |
 | Solid                  | ✅ Everything            | -                                                |

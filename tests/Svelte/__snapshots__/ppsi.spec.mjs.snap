@@ -1,5 +1,57 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
+exports[`dollar-patterns.svelte - svelte-verify > dollar-patterns.svelte 1`] = `
+<script>
+    import b from "./b$&";
+    import c from "./c$'";
+    import a from "a";
+</script>
+
+<p>hi</p>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<script>
+    import a from "a";
+
+    import b from "./b$&";
+    import c from "./c$'";
+</script>
+
+<p>hi</p>
+
+`;
+
+exports[`instance-before-module.svelte - svelte-verify > instance-before-module.svelte 1`] = `
+<script>
+    import b from "./b";
+    import a from "a";
+    let x = 1;
+</script>
+
+<script context="module">
+    import d from "./d";
+    import c from "c";
+</script>
+
+<p>{x}</p>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<script context="module">
+    import c from "c";
+
+    import d from "./d";
+</script>
+
+<script>
+    import a from "a";
+
+    import b from "./b";
+
+    let x = 1;
+</script>
+
+<p>{x}</p>
+
+`;
+
 exports[`module.svelte - svelte-verify > module.svelte 1`] = `
 <script context="module">
     // I am top level comment in this file.
@@ -424,6 +476,30 @@ exports[`simple.svelte - svelte-verify > simple.svelte 1`] = `
         }
     }
 </style>
+
+`;
+
+exports[`snippet.svelte - svelte-verify > snippet.svelte 1`] = `
+<script module>
+    import { a } from 'z'
+    import { c } from 'y'
+    
+	export { add };
+</script>
+
+{#snippet add(a, b)}
+	{a} + {b} = {a + b}
+{/snippet}~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+<script module>
+    import { c } from "y";
+    import { a } from "z";
+
+    export { add };
+</script>
+
+{#snippet add(a, b)}
+    {a} + {b} = {a + b}
+{/snippet}
 
 `;
 

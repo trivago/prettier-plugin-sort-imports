@@ -3,10 +3,10 @@ import { expect, test } from 'vitest';
 
 import { PRETTIER_PLUGIN_SORT_IMPORTS_NEW_LINE } from '../../constants.js';
 import { ImportOrLine } from '../../types';
-import { getImportNodes } from '../get-import-nodes.js';
-import { getSortedNodesModulesNames } from '../get-sorted-nodes-modules-names.js';
-import { getSortedNodesNames } from '../get-sorted-nodes-names.js';
 import { getSortedNodes } from '../get-sorted-nodes.js';
+import { getImportNodes } from './helpers/get-import-nodes.js';
+import { getSortedNodesModulesNames } from './helpers/get-sorted-nodes-modules-names.js';
+import { getSortedNodesNames } from './helpers/get-sorted-nodes-names.js';
 
 const code = `// first comment
 // second comment
@@ -505,3 +505,25 @@ function getSeparationData(
             value: x.type === 'ImportDeclaration' ? x.source.value : undefined,
         }));
 }
+
+test('importOrderSortByLength breaks ties with importOrderCaseInsensitive', () => {
+    const sameLength = `import a from './a';
+import B from './B';
+import c from './c';
+`;
+    const sortByLength = (importOrderCaseInsensitive: boolean) =>
+        getSortedNodesNames(
+            getSortedNodes(getImportNodes(sameLength), {
+                importOrder: [],
+                importOrderCaseInsensitive,
+                importOrderSeparation: false,
+                importOrderGroupNamespaceSpecifiers: false,
+                importOrderSortSpecifiers: false,
+                importOrderSortByLength: 'asc',
+                importOrderSideEffects: true,
+            }) as ImportDeclaration[],
+        );
+
+    expect(sortByLength(false)).toEqual(['./B', './a', './c']);
+    expect(sortByLength(true)).toEqual(['./a', './B', './c']);
+});

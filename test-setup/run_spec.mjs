@@ -1,5 +1,3 @@
-'use strict';
-
 import fs from 'fs';
 import { extname } from 'path';
 import prettier from 'prettier';
@@ -17,7 +15,6 @@ function run_spec(dirname, parsers, options) {
         options,
     );
 
-    /* instabul ignore if */
     if (!parsers || !parsers.length) {
         throw new Error(`No parsers were specified for ${dirname}`);
     }
@@ -33,35 +30,36 @@ function run_spec(dirname, parsers, options) {
             filename !== 'ppsi.spec.cjs'
         ) {
             const source = read(path).replace(/\r\n/g, '\n');
+            const [primaryParser, ...verifyParsers] = parsers;
+            const primaryOutput = () =>
+                prettyprint(source, path, {
+                    ...options,
+                    parser: primaryParser,
+                });
 
-            const mergedOptions = Object.assign({}, options, {
-                parser: parsers[0],
-            });
-            const output = prettyprint(source, path, mergedOptions);
-            test(`${filename} - ${mergedOptions.parser}-verify`, async () => {
+            test(`${filename} - ${primaryParser}-verify`, async () => {
+                let result;
                 try {
-                    let result = await output;
-                    expect(
-                        raw(source + '~'.repeat(80) + '\n' + result),
-                    ).toMatchSnapshot(filename);
+                    result = await primaryOutput();
                 } catch (e) {
                     throw new Error(
-                        `Problem occurred in ${path} file: ${e.name}`,
+                        `Problem occurred in ${path} file: ${e.message}`,
+                        { cause: e },
                     );
                 }
+                expect(
+                    raw(source + '~'.repeat(80) + '\n' + result),
+                ).toMatchSnapshot(filename);
             });
 
-            parsers.slice(1).forEach((parserName) => {
+            // Every additional parser must produce the same output as the first.
+            verifyParsers.forEach((parserName) => {
                 test(`${filename} - ${parserName}-verify`, async () => {
-                    const verifyOptions = Object.assign(mergedOptions, {
+                    const verifyOutput = await prettyprint(source, path, {
+                        ...options,
                         parser: parserName,
                     });
-                    const verifyOutput = await prettyprint(
-                        source,
-                        path,
-                        verifyOptions,
-                    );
-                    expect(output).toEqual(verifyOutput);
+                    expect(verifyOutput).toEqual(await primaryOutput());
                 });
             });
         }
@@ -72,34 +70,6 @@ function run_spec(dirname, parsers, options) {
 expect.addSnapshotSerializer(rawSerializer);
 
 global.run_spec = run_spec;
-
-function stripLocation(ast) {
-    if (Array.isArray(ast)) {
-        return ast.map((e) => stripLocation(e));
-    }
-    if (typeof ast === 'object') {
-        const newObj = {};
-        for (const key in ast) {
-            if (
-                key === 'loc' ||
-                key === 'range' ||
-                key === 'raw' ||
-                key === 'comments' ||
-                key === 'parent' ||
-                key === 'prev'
-            ) {
-                continue;
-            }
-            newObj[key] = stripLocation(ast[key]);
-        }
-        return newObj;
-    }
-    return ast;
-}
-
-function parse(string, opts) {
-    return stripLocation(prettier.__debug.parse(string, opts));
-}
 
 function prettyprint(src, filename, options) {
     return prettier.format(
