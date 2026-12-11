@@ -2,6 +2,7 @@ import { parse as babelParser } from '@babel/parser';
 import { ImportDeclaration } from '@babel/types';
 
 import { PrettierOptions } from '../types.js';
+import { claimTrailingComments } from '../utils/claim-trailing-comments.js';
 import { extractASTNodes } from '../utils/extract-ast-nodes.js';
 import { getAllCommentsFromNodes } from '../utils/get-all-comments-from-nodes.js';
 import { getCodeFromAst } from '../utils/get-code-from-ast.js';
@@ -103,6 +104,10 @@ export function preprocessor(code: string, options: PrettierOptions) {
     if (isSortImportsIgnored(ast.program.body[0]?.leadingComments ?? []))
         return code;
 
+    // A comment at the end of a line belongs to the statement or the
+    // specifier before it on that line.
+    claimTrailingComments([...ast.program.directives, ...ast.program.body]);
+
     const {
         importNodes,
         injectIdx,
@@ -112,6 +117,8 @@ export function preprocessor(code: string, options: PrettierOptions) {
     // short-circuit if there are no import declaration
     if (importNodes.length === 0) return code;
     if (isSortImportsIgnored(getAllCommentsFromNodes(importNodes))) return code;
+
+    for (const node of importNodes) claimTrailingComments(node.specifiers);
 
     const allImports = getSortedNodes(importNodes, {
         importOrder,

@@ -68,17 +68,25 @@ SyntaxError: This experimental syntax requires enabling one of the following par
 To solve this issue, you can use the new option `importOrderParserPlugins` in your `.prettierrc` (prettier config) and pass
 an array of plugin names to be used.
 
-#### Q. Why does the plugin remove the inline comments of the import declaration ?
-Due to the comment handling in Babel, the plugin removes the inline comment of the
-import declaration.
+#### Q. What happens to a comment at the end of an import line ?
+Since v7.1.0, a comment at the end of a line stays on that line and moves with the import, or with the name inside the
+braces, that precedes it. Comments such as `// eslint-disable-line` keep applying to the same import.
 
 **input:**
 ```js
-import a from 'a'; // comment
+import b from 'b'; // comment b
+import {
+    z, // comment z
+    y,
+} from 'a';
 ```
 **output:**
 ```js
-import a from 'a';
+import {
+    y,
+    z, // comment z
+} from 'a';
+import b from 'b'; // comment b
 ```
 
 #### Q. Why the plugin does not work with [pnpm](https://pnpm.io/) ? or Why do I see the `[warn] Ignored unknown option` ?

@@ -2,6 +2,7 @@ import { ImportDeclaration } from '@babel/types';
 import { expect, test } from 'vitest';
 
 import { adjustCommentsOnSortedNodes } from '../adjust-comments-on-sorted-nodes.js';
+import { claimTrailingComments } from '../claim-trailing-comments.js';
 import { getImportNodes } from './helpers/get-import-nodes.js';
 
 function leadingComments(node: ImportDeclaration): string[] {
@@ -105,4 +106,40 @@ test('it does not affect comments after all import declarations', () => {
     expect(trailingComments(finalNodes[1])).toEqual([]);
     expect(leadingComments(finalNodes[2])).toEqual([]);
     expect(trailingComments(finalNodes[2])).toEqual([]);
+});
+
+test('it keeps a comment on the last line of an import with that import', () => {
+    const importNodes = getImportNodes(`
+    // comment c
+    import {x} from "c"; // after c
+    import {y} from "b"; /* after b */
+    // comment a
+    import {z} from "a"; // after a
+    // end of file
+    `);
+    claimTrailingComments(importNodes);
+    const finalNodes = [importNodes[2], importNodes[1], importNodes[0]];
+    adjustCommentsOnSortedNodes(importNodes, finalNodes);
+    expect(leadingComments(finalNodes[0])).toEqual([
+        ' comment c',
+        ' comment a',
+    ]);
+    expect(trailingComments(finalNodes[0])).toEqual([' after a']);
+    expect(leadingComments(finalNodes[1])).toEqual([]);
+    expect(trailingComments(finalNodes[1])).toEqual([' after b ']);
+    expect(leadingComments(finalNodes[2])).toEqual([]);
+    expect(trailingComments(finalNodes[2])).toEqual([' after c']);
+});
+
+test('it leaves an unclaimed comment with the next import', () => {
+    const importNodes = getImportNodes(`
+    import {x} from "c"; // after c
+    import {y} from "b";
+    `);
+    const finalNodes = [importNodes[1], importNodes[0]];
+    adjustCommentsOnSortedNodes(importNodes, finalNodes);
+    expect(leadingComments(finalNodes[0])).toEqual([' after c']);
+    expect(trailingComments(finalNodes[0])).toEqual([]);
+    expect(leadingComments(finalNodes[1])).toEqual([]);
+    expect(trailingComments(finalNodes[1])).toEqual([]);
 });
