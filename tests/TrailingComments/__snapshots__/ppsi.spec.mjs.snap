@@ -1,0 +1,95 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`after-imports.ts - typescript-verify > after-imports.ts 1`] = `
+import z from 'z'; // eslint-disable-line import/no-unresolved
+import { core } from '@core/a'; /* block comment */
+// leading comment of b
+import b from 'b'; // first /* second */
+import './side-effect'; // Included with Angular CLI.
+import last from './last' // without a semicolon
+
+// about the code
+export const x = 1; // not an import comment
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// leading comment of b
+import b from "b"; // first /* second */
+import z from "z"; // eslint-disable-line import/no-unresolved
+
+import { core } from "@core/a"; /* block comment */
+
+import last from "./last"; // without a semicolon
+import "./side-effect"; // Included with Angular CLI.
+
+// about the code
+export const x = 1; // not an import comment
+
+`;
+
+exports[`after-specifiers.ts - typescript-verify > after-specifiers.ts 1`] = `
+import {
+    someValue2, // eslint-disable-line no-restricted-imports -- some comment
+    someValue1,
+} from 'some-package';
+import {
+    d,
+    b, // c,
+    a
+} from './imports';
+import {
+    type Zed, // after the last specifier
+    // on its own line
+} from '@core/types'; // after the braces
+import { /* before one */ one, /* before two */ two } from 'inline';
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import { /* before one */ one, /* before two */ two } from "inline";
+import {
+    someValue1,
+    someValue2, // eslint-disable-line no-restricted-imports -- some comment
+} from "some-package";
+
+import {
+    type Zed, // after the last specifier
+    // on its own line
+} from "@core/types"; // after the braces
+
+import {
+    a,
+    b, // c,
+    d,
+} from "./imports";
+
+`;
+
+exports[`between-code.ts - typescript-verify > between-code.ts 1`] = `
+'use client'; // about the directive
+import z from 'z';
+const first = 1; // about first
+import a from 'a'; // about a
+doSomething(); /* about the call */
+// leading comment of b
+import b from 'b';
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+"use client"; // about the directive
+import a from "a"; // about a
+// leading comment of b
+import b from "b";
+import z from "z";
+
+const first = 1; // about first
+
+doSomething(); /* about the call */
+
+`;
+
+exports[`last-line.ts - typescript-verify > last-line.ts 1`] = `
+import z from 'z'; // z
+import a from 'a'; /* spans
+   two lines */
+import m from 'm'; // the file ends here
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import a from "a"; /* spans
+   two lines */
+import m from "m"; // the file ends here
+import z from "z"; // z
+
+`;
