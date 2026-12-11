@@ -10,7 +10,7 @@ This is a bug fix, but it changes files that have a comment at the end of an imp
 - A comment at the end of a line of code between two imports stays with that code. Before, it was moved above the next import.
 
 #### Bug fixes
-- **Keep comments at the end of a line with their import or specifier** [#335](https://github.com/trivago/prettier-plugin-sort-imports/issues/335), [#338](https://github.com/trivago/prettier-plugin-sort-imports/issues/338), [#149](https://github.com/trivago/prettier-plugin-sort-imports/issues/149) - Comments such as `// eslint-disable-line` after an import, or after a name inside the braces, were moved to their own line or to another import, where they no longer applied.
+- **Keep comments at the end of a line with their import or specifier** [#444](https://github.com/trivago/prettier-plugin-sort-imports/pull/444), [#335](https://github.com/trivago/prettier-plugin-sort-imports/issues/335), [#338](https://github.com/trivago/prettier-plugin-sort-imports/issues/338), [#149](https://github.com/trivago/prettier-plugin-sort-imports/issues/149) - Comments such as `// eslint-disable-line` after an import, or after a name inside the braces, were moved to their own line or to another import, where they no longer applied.
 
 ### 7.0.0
 
