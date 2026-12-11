@@ -2,7 +2,7 @@
 
 A prettier plugin to sort import declarations by provided Regular Expression order.
 
-**Note: If you are migrating from v2.x.x to v3.x.x, [Please Read Migration Guidelines](./docs/MIGRATION.md)**
+**Upgrading from v6? v7 requires Prettier 3, restricts the package entry points and removes `"with-legacy"`. See the [migration guide](./docs/MIGRATION.md#migrating-from-v6xx-to-v7xx).**
 
 ### Input
 
@@ -71,7 +71,12 @@ using pnpm
 pnpm add -D @trivago/prettier-plugin-sort-imports
 ```
 
-**Note: If you are migrating from v2.x.x to v3.x.x, [Please Read Migration Guidelines](./docs/MIGRATION.md)**
+#### Requirements
+
+- Node.js 20 or later
+- Prettier 3
+
+Upgrading from an older major version? See the [migration guide](./docs/MIGRATION.md).
 
 **Note: If formatting `.vue` sfc files please install `@vue/compiler-sfc` if not in your dependency tree - this normally is within Vue projects.**
 
@@ -271,12 +276,11 @@ import foo from 'foo'
 
 #### `importOrderImportAttributesKeyword`
 
-**type**: `'assert' | 'with' | 'with-legacy'`
+**type**: `'assert' | 'with'`
 
 The import attributes/assertions syntax: 
 - `with`: `import "..." with { type: "json" }`
 - `assert`: `import "..." assert { type: "json" }`
-- `with-legacy`: `import "..." with type: "json"`.
 
 ```json
   "importOrderImportAttributesKeyword": 'with'
@@ -308,16 +312,16 @@ Having some trouble or an issue ? You can check [FAQ / Troubleshooting section](
 
 ### Compatibility
 
-| Framework              | Supported                | Note                                             |
-| ---------------------- | ------------------------ | ------------------------------------------------ |
-| JS with ES Modules     | ✅ Everything            | -                                                |
-| NodeJS with ES Modules | ✅ Everything            | -                                                |
-| Angular                | ✅ Everything            | -                                                |
-| Ember                  | ✅ Everything            | `prettier-plugin-ember-template-tag` is required |
-| React                  | ✅ Everything            | -                                                |
-| Solid                  | ✅ Everything            | -                                                |
-| Svelte                 | ✅ Everything            | `prettier-plugin-svelte` is required             |
-| Vue                    | ✅ Everything            | `@vue/compiler-sfc` is required                  |
+| Framework              | Supported    | Requires                                                      |
+| ---------------------- | ------------ | ------------------------------------------------------------- |
+| JS with ES Modules     | ✅ Everything | -                                                             |
+| NodeJS with ES Modules | ✅ Everything | -                                                             |
+| Angular                | ✅ Everything | -                                                             |
+| Ember                  | ✅ Everything | `prettier-plugin-ember-template-tag` 2.0 or later             |
+| React                  | ✅ Everything | -                                                             |
+| Solid                  | ✅ Everything | -                                                             |
+| Svelte                 | ✅ Everything | `prettier-plugin-svelte` 3.x or 4.x, with `svelte` 4.x or 5.x |
+| Vue                    | ✅ Everything | `@vue/compiler-sfc` 3.x                                       |
 
 
 ### Used by

@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { getSortedImportSpecifiers } from '../get-sorted-import-specifiers';
+import { getSortedImportSpecifiers } from '../get-sorted-import-specifiers.js';
 import { getImportNodes } from './helpers/get-import-nodes.js';
 import { getSortedNodesModulesNames } from './helpers/get-sorted-nodes-modules-names.js';
 

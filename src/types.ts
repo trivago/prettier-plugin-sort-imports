@@ -1,7 +1,7 @@
 import { ExpressionStatement, ImportDeclaration } from '@babel/types';
 import { RequiredOptions } from 'prettier';
 
-import { PluginConfig } from '../types';
+import { PluginConfig } from './plugin-config.js';
 
 export interface PrettierOptions
     extends Required<PluginConfig>, RequiredOptions {}
