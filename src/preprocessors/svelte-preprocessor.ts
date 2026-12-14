@@ -1,6 +1,6 @@
 import type { Parser, ParserOptions } from 'prettier';
 
-import { PrettierOptions } from '../types';
+import { PrettierOptions } from '../types.js';
 import { lazyOptionalDependency } from '../utils/load-optional-dependency.js';
 import { preprocessor } from './preprocessor.js';
 

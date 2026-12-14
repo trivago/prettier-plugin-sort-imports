@@ -1,4 +1,7 @@
 {
     "extends": "./tsconfig.json",
-    "exclude": ["node_modules", "src/**/__tests__/**"]
+    "exclude": ["node_modules", "src/**/__tests__/**"],
+    "compilerOptions": {
+        "declaration": true
+    }
 }

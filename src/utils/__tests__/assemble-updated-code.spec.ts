@@ -1,9 +1,9 @@
 import { format } from 'prettier';
 import { expect, test } from 'vitest';
 
-import { assembleUpdatedCode } from '../assemble-updated-code';
-import { getAllCommentsFromNodes } from '../get-all-comments-from-nodes';
-import { getSortedNodes } from '../get-sorted-nodes';
+import { assembleUpdatedCode } from '../assemble-updated-code.js';
+import { getAllCommentsFromNodes } from '../get-all-comments-from-nodes.js';
+import { getSortedNodes } from '../get-sorted-nodes.js';
 import { getImportNodes } from './helpers/get-import-nodes.js';
 
 const code = `"use strict";

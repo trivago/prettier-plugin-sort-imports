@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 
-import { getExperimentalParserPlugins } from '../get-experimental-parser-plugins';
+import { getExperimentalParserPlugins } from '../get-experimental-parser-plugins.js';
 
 test('it should return empty list', () => {
     expect(getExperimentalParserPlugins([])).toEqual([]);

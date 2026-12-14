@@ -1,6 +1,6 @@
 import { parseImportsExports } from 'parse-imports-exports';
 
-import { PrettierOptions } from '../types';
+import { PrettierOptions } from '../types.js';
 import { lazyOptionalDependency } from '../utils/load-optional-dependency.js';
 import { replaceAt } from '../utils/replace-at.js';
 import { preprocessor } from './preprocessor.js';

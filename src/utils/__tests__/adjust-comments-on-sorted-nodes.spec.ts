@@ -1,7 +1,7 @@
 import { ImportDeclaration } from '@babel/types';
 import { expect, test } from 'vitest';
 
-import { adjustCommentsOnSortedNodes } from '../adjust-comments-on-sorted-nodes';
+import { adjustCommentsOnSortedNodes } from '../adjust-comments-on-sorted-nodes.js';
 import { getImportNodes } from './helpers/get-import-nodes.js';
 
 function leadingComments(node: ImportDeclaration): string[] {

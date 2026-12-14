@@ -1,8 +1,8 @@
 import { format } from 'prettier';
 import { expect, test } from 'vitest';
 
-import { getCodeFromAst } from '../get-code-from-ast';
-import { getSortedNodes } from '../get-sorted-nodes';
+import { getCodeFromAst } from '../get-code-from-ast.js';
+import { getSortedNodes } from '../get-sorted-nodes.js';
 import { getImportNodes } from './helpers/get-import-nodes.js';
 
 test('it sorts imports correctly', async () => {

@@ -2,6 +2,32 @@
 
 
 ---
+### 7.0.0
+
+See the [migration guide](./docs/MIGRATION.md).
+
+#### Breaking Changes
+- **`exports` map** - Only the package entry and `package.json` can be imported. Imports of files inside the package (for example `@trivago/prettier-plugin-sort-imports/lib/src/index.js`) now fail with `ERR_PACKAGE_PATH_NOT_EXPORTED`; load the plugin by name instead.
+- **`importOrderImportAttributesKeyword` is validated** - It accepts only `"with"` or `"assert"`; other values, including typos that were silently treated as `"with"`, are rejected by Prettier.
+- **`"with-legacy"` removed** - The `with type: "json"` syntax it produced cannot be parsed by any Prettier parser, so it made formatting fail on every file with import attributes.
+- **Prettier 3 required** [#424](https://github.com/trivago/prettier-plugin-sort-imports/pull/424) - The `prettier` peer range is now `3.x`. Prettier 2 has not worked since v5.0.0; stay on v4.x if you need it.
+
+#### Refactoring
+- **Type definitions are generated from source** - `PluginConfig`, `PrettierConfig` and `ImportOrderParserPlugin` are unchanged; the default export is now typed as a Prettier `Plugin`.
+
+### 6.1.2
+
+#### Bug fixes
+- **Allow `prettier-plugin-svelte` 4.x** [#426](https://github.com/trivago/prettier-plugin-sort-imports/pull/426) by [@NginxL](https://github.com/NginxL) - The optional peer range is now `3.x || 4.x`, so projects on 4.x no longer get an unmet peer dependency warning. It was listed under 6.1.1 by mistake: 6.1.1 still declares `3.x`.
+
+### 6.1.1
+
+#### Bug fixes
+- **`<BUILTIN_MODULES>` recognises prefix-only built-ins on Node 20 and 22** [#418](https://github.com/trivago/prettier-plugin-sort-imports/pull/418) by [@tlq5l](https://github.com/tlq5l) - Modules that only exist with the `node:` prefix, such as `node:test` and `node:test/reporters`, were sorted as third-party modules on Node versions before 23.5.
+
+#### Chores
+- **Fix the formatting of a note in the README** [#403](https://github.com/trivago/prettier-plugin-sort-imports/pull/403) by [@WuMingDao](https://github.com/WuMingDao)
+
 ### 6.1.0
 
 #### Formatting changes you may see

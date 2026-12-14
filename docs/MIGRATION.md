@@ -1,6 +1,29 @@
 ## Migration Guide
 _____
 
+### Migrating from v6.x.x to v7.x.x
+
+#### TL;DR
+- If you set `importOrderImportAttributesKeyword: "with-legacy"`, remove it (or use `"with"`).
+- If you import a file inside the package, such as `@trivago/prettier-plugin-sort-imports/lib/src/index.js`, load the plugin by name instead: `"plugins": ["@trivago/prettier-plugin-sort-imports"]`.
+- Use Prettier 3. Prettier 2 has not worked since v5.0.0.
+
+Upgrade to the latest 6.x first: its changelog lists the formatting changes that came with its bug fixes.
+
+#### Breaking changes
+- **`importOrderImportAttributesKeyword` accepts only `"with"` or `"assert"`**:
+any other value is now rejected, for example:
+```
+Invalid importOrderImportAttributesKeyword value. Expected "assert" or "with", but received "wiht".
+```
+`"with-legacy"` is removed. The `with type: "json"` syntax it produced cannot be parsed by any Prettier parser, so it made formatting fail on every file with import attributes. Files without import attributes formatted, so a config that sets it may have seemed to work.
+
+- **`exports` map**:
+only the package entry and `package.json` can be imported. Importing other files in the package fails with `ERR_PACKAGE_PATH_NOT_EXPORTED`.
+
+- **TypeScript**:
+the type definitions are now generated from the source. `PluginConfig`, `PrettierConfig` and `ImportOrderParserPlugin` are unchanged, except that `importOrderImportAttributesKeyword` no longer includes `"with-legacy"`. The default export is now typed as a Prettier `Plugin`.
+
 ### Migrating from v2.x.x to v3.x.x
 
 #### TL;DR

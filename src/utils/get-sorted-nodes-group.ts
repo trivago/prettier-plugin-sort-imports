@@ -1,7 +1,7 @@
 import { ImportDeclaration } from '@babel/types';
 
 import { getNaturalSort } from '../natural-sort/index.js';
-import { PrettierOptions } from '../types';
+import { PrettierOptions } from '../types.js';
 
 export const getSortedNodesGroup = (
     imports: ImportDeclaration[],

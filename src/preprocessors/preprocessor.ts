@@ -1,7 +1,7 @@
 import { parse as babelParser } from '@babel/parser';
 import { ImportDeclaration } from '@babel/types';
 
-import { PrettierOptions } from '../types';
+import { PrettierOptions } from '../types.js';
 import { extractASTNodes } from '../utils/extract-ast-nodes.js';
 import { getAllCommentsFromNodes } from '../utils/get-all-comments-from-nodes.js';
 import { getCodeFromAst } from '../utils/get-code-from-ast.js';
