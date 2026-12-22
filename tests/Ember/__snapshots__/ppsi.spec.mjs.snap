@@ -82,6 +82,27 @@ const greeting = "hi";
 
 `;
 
+exports[`import-comments.gts - ember-template-tag-verify > import-comments.gts 1`] = `
+// about z
+import z from 'z';
+// about b
+import * as b from 'b';
+// about a
+import a from 'a';
+
+<template>{{z}} {{b.c}} {{a}}</template>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// about z
+// about a
+import a from "a";
+// about b
+import * as b from "b";
+import z from "z";
+
+<template>{{z}} {{b.c}} {{a}}</template>
+
+`;
+
 exports[`import-in-template-attribute.gjs - ember-template-tag-verify > import-in-template-attribute.gjs 1`] = `
 import { Highlighted } from './highlighted';
 import { on } from '@ember/modifier';
@@ -284,5 +305,20 @@ export default class Foo extends Component<FooSignature> {
 
     <template>Top-level class template</template>
 }
+
+`;
+
+exports[`sort-imports-ignore.gts - ember-template-tag-verify > sort-imports-ignore.gts 1`] = `
+// sort-imports-ignore
+import z from 'z';
+import a from 'a';
+
+<template>{{z}} {{a}}</template>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+// sort-imports-ignore
+import z from "z";
+import a from "a";
+
+<template>{{z}} {{a}}</template>
 
 `;

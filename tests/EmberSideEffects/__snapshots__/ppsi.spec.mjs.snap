@@ -1,0 +1,40 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`import-after-template.gjs - ember-template-tag-verify > import-after-template.gjs 1`] = `
+import z from 'z';
+import './setup';
+
+<template>{{z}} {{b.c}} {{a}}</template>
+
+import * as b from 'b';
+import './after';
+import a from 'a';
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import z from "z";
+import "./setup";
+import * as b from "b";
+import "./after";
+import a from "a";
+
+<template>{{z}} {{b.c}} {{a}}</template>
+
+`;
+
+exports[`side-effects.gjs - ember-template-tag-verify > side-effects.gjs 1`] = `
+import z from 'z';
+import './setup';
+import * as b from 'b';
+import './after';
+import a from 'a';
+
+<template>{{z}} {{b.c}} {{a}}</template>
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+import z from "z";
+import "./setup";
+import * as b from "b";
+import "./after";
+import a from "a";
+
+<template>{{z}} {{b.c}} {{a}}</template>
+
+`;
