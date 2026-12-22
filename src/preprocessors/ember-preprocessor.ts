@@ -20,6 +20,12 @@ interface ContentTag {
     };
 }
 
+/** The imports parse-imports-exports found, by module name. */
+type ImportCollection = Record<
+    string,
+    readonly { readonly start: number; readonly end: number }[]
+>;
+
 // content-tag is the Ember plugin's parser for `<template>` blocks, so it is
 // installed whenever this preprocessor runs; load it from that plugin
 const loadContentTag = lazyOptionalDependency<ContentTag>(
@@ -56,52 +62,55 @@ const sortImports = (code: string, options: PrettierOptions) => {
     const isInTemplate = (position: number) =>
         templates.some(({ start, end }) => position >= start && position < end);
 
-    const importsExports = parseImportsExports(code, {
+    const {
+        namedImports,
+        namespaceImports,
+        typeNamedImports,
+        typeNamespaceImports,
+    } = parseImportsExports(code, {
         ignoreDynamicImports: true,
         ignoreRegexpLiterals: true,
         ignoreRequires: true,
         ignoreCommonJsExports: true,
     });
 
-    let justImports = '';
-    // where the first import starts: anything before it, such as a header
-    // comment or a directive, stays above the sorted imports
-    let firstImportStart = code.length;
+    const collections: (ImportCollection | undefined)[] = [
+        namedImports,
+        namespaceImports,
+        typeNamedImports,
+        typeNamespaceImports,
+    ];
+    const imports = collections
+        .flatMap((collection) => Object.values(collection ?? {}).flat())
+        .filter(({ start }) => !isInTemplate(start))
+        .sort((a, b) => a.start - b.start);
 
-    function ingest(collection?: {
-        [key: string]: readonly {
-            readonly start: number;
-            readonly end: number;
-        }[];
-    }) {
-        if (!collection) return;
+    if (imports.length === 0) return code;
 
-        for (const [, info] of Object.entries({ ...collection })) {
-            for (const pos of info) {
-                if (isInTemplate(pos.start)) continue;
-                firstImportStart = Math.min(firstImportStart, pos.start);
-                justImports += code.slice(pos.start, pos.end + 1);
-
-                let spaces = '';
-                for (let i = 0; i < pos.end - pos.start; i++) {
-                    spaces += ' ';
-                }
-
-                code = replaceAt(code, pos.start, spaces);
-            }
-        }
+    const importsEnd = imports[imports.length - 1].end + 1;
+    if (!templates.some(({ start }) => start < importsEnd)) {
+        return (
+            preprocessor(code.slice(0, importsEnd), options) +
+            code.slice(importsEnd)
+        );
     }
 
-    ingest(importsExports.namedImports);
-    ingest(importsExports.namespaceImports);
-    ingest(importsExports.typeNamedImports);
-    ingest(importsExports.typeNamespaceImports);
+    // Babel cannot parse a template that comes before the last import, so
+    // sort the import declarations without the code around them
+    const justImports = imports
+        .map(({ start, end }) => code.slice(start, end + 1))
+        .join('');
+    for (const { start, end } of imports) {
+        code = replaceAt(code, start, ' '.repeat(end - start));
+    }
 
-    if (!justImports) return code;
-
-    const output = preprocessor(justImports, options);
+    // anything before the first import, such as a header comment or a
+    // directive, stays above the sorted imports
+    const firstImportStart = imports[0].start;
     return (
-        code.slice(0, firstImportStart) + output + code.slice(firstImportStart)
+        code.slice(0, firstImportStart) +
+        preprocessor(justImports, options) +
+        code.slice(firstImportStart)
     );
 };
 
