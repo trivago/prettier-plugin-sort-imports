@@ -100,8 +100,12 @@ export function preprocessor(code: string, options: PrettierOptions) {
 
     const ast = parse(code, getParserPluginLists(importOrderParserPlugins));
 
-    if (isSortImportsIgnored(ast.program.body[0]?.leadingComments ?? []))
-        return code;
+    // A comment above a directive such as 'use client' belongs to the directive
+    const { directives, body } = ast.program;
+    const topComments = [...directives, ...body.slice(0, 1)].flatMap(
+        (node) => node.leadingComments ?? [],
+    );
+    if (isSortImportsIgnored(topComments)) return code;
 
     const {
         importNodes,
