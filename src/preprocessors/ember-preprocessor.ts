@@ -1,6 +1,7 @@
 import { parseImportsExports } from 'parse-imports-exports';
 
 import { PrettierOptions } from '../types.js';
+import { isRangeFormat } from '../utils/is-range-format.js';
 import { lazyOptionalDependency } from '../utils/load-optional-dependency.js';
 import { replaceAt } from '../utils/replace-at.js';
 import { preprocessor } from './preprocessor.js';
@@ -106,5 +107,6 @@ const sortImports = (code: string, options: PrettierOptions) => {
 };
 
 export function emberPreprocessor(code: string, options: PrettierOptions) {
+    if (isRangeFormat(code, options)) return code;
     return sortImports(code, options);
 }
