@@ -527,3 +527,27 @@ import c from './c';
     expect(sortByLength(false)).toEqual(['./B', './a', './c']);
     expect(sortByLength(true)).toEqual(['./a', './B', './c']);
 });
+
+test('sort by length ignores how the imports are formatted', () => {
+    const sortByLength = (code: string) =>
+        getSortedNodesNames(
+            getSortedNodes(getImportNodes(code), {
+                importOrder: [],
+                importOrderCaseInsensitive: false,
+                importOrderSeparation: false,
+                importOrderGroupNamespaceSpecifiers: false,
+                importOrderSortSpecifiers: false,
+                importOrderSortByLength: 'asc',
+                importOrderSideEffects: true,
+            }) as ImportDeclaration[],
+        );
+
+    expect(
+        sortByLength(`import {
+    a, // comment
+} from 'a'
+import {bbb} from 'bbb'
+import { cc } from 'cc';
+`),
+    ).toEqual(['a', 'cc', 'bbb']);
+});
