@@ -1,6 +1,7 @@
 import type { Parser, ParserOptions } from 'prettier';
 
 import { PrettierOptions } from '../types.js';
+import { isRangeFormat } from '../utils/is-range-format.js';
 import { lazyOptionalDependency } from '../utils/load-optional-dependency.js';
 import { preprocessor } from './preprocessor.js';
 
@@ -11,6 +12,8 @@ const getSvelteCompiler =
 const booleanGuard = <T>(value: T | undefined): value is T => Boolean(value);
 
 const sortImports = (code: string, options: PrettierOptions) => {
+    if (isRangeFormat(code, options)) return code;
+
     const svelteCompiler = getSvelteCompiler();
     if (!svelteCompiler) {
         throw new Error(
