@@ -1,7 +1,20 @@
+import generateModule from '@babel/generator';
 import { ImportDeclaration } from '@babel/types';
 
 import { getNaturalSort } from '../natural-sort/index.js';
 import { PrettierOptions } from '../types.js';
+import { interopDefault } from './interop-default.js';
+
+const generate = interopDefault(generateModule);
+
+/**
+ * Returns the length of the import on one line. The length in the source also
+ * depends on semicolons, spaces and line breaks. Prettier changes those after
+ * the sort, so the next run could sort the same imports differently.
+ * @param node Import declaration node
+ */
+const getImportLength = (node: ImportDeclaration) =>
+    generate(node, { comments: false }).code.length;
 
 export const getSortedNodesGroup = (
     imports: ImportDeclaration[],
@@ -13,9 +26,14 @@ export const getSortedNodesGroup = (
     >,
 ) => {
     const naturalSort = getNaturalSort(options.importOrderCaseInsensitive);
+    const lengths = new Map(
+        options.importOrderSortByLength
+            ? imports.map((node) => [node, getImportLength(node)])
+            : [],
+    );
     return imports.sort((a, b) => {
-        const aLength = (a.end || 0) - (a.start || 0);
-        const bLength = (b.end || 0) - (b.start || 0);
+        const aLength = lengths.get(a) ?? 0;
+        const bLength = lengths.get(b) ?? 0;
 
         if (options.importOrderGroupNamespaceSpecifiers) {
             const diff = namespaceSpecifierSort(a, b);
