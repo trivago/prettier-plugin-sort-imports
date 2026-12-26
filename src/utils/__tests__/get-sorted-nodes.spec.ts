@@ -470,3 +470,40 @@ test('it returns all sorted nodes with types', () => {
         ['xl'],
     ]);
 });
+
+test.each([null, 'asc', 'desc'] as const)(
+    'it sorts type imports first for the same module, in any input order (importOrderSortByLength: %s)',
+    (importOrderSortByLength) => {
+        const sortKinds = (lines: string[]) =>
+            (
+                getSortedNodes(
+                    getImportNodes(lines.join('\n'), {
+                        plugins: ['typescript'],
+                    }),
+                    {
+                        importOrder: [],
+                        importOrderCaseInsensitive: false,
+                        importOrderSeparation: false,
+                        importOrderGroupNamespaceSpecifiers: false,
+                        importOrderSortSpecifiers: false,
+                        importOrderSideEffects: true,
+                        importOrderSortByLength,
+                    },
+                ) as ImportDeclaration[]
+            )
+                .filter((node) => node.type === 'ImportDeclaration')
+                .map((node) => `${node.importKind} ${node.source.value}`);
+
+        // all of the same length, so sorting by length ends in a tie too
+        const lines = [
+            `import type A from 'foo';`,
+            `import type B from 'bar';`,
+            `import abcdef from 'foo';`,
+            `import ghijkl from 'bar';`,
+        ];
+        const expected = ['type bar', 'value bar', 'type foo', 'value foo'];
+
+        expect(sortKinds(lines)).toEqual(expected);
+        expect(sortKinds([...lines].reverse())).toEqual(expected);
+    },
+);

@@ -295,6 +295,7 @@ The plugin extracts the imports which are defined in `importOrder`. These import
 The imports which are not part of the `importOrder` is considered as _third party imports_.
 
 After, the plugin sorts the _local imports_ and _third party imports_ using [natural sort algorithm](https://en.wikipedia.org/wiki/Natural_sort_order).
+If a group has both an `import type` and an `import` of the same module, the `import type` comes first.
 
 In the end, the plugin returns final imports with _third party imports_ on top and _local imports_ at the end.
 

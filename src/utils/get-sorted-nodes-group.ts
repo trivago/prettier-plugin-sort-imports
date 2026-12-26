@@ -22,17 +22,19 @@ export const getSortedNodesGroup = (
             if (diff !== 0) return diff;
         }
 
+        // A module can be imported both as a type and as a value. `type`, `typeof`
+        // (Flow) and `value` sort alphabetically, so type imports come first.
+        const sourceDiff =
+            naturalSort(a.source.value, b.source.value) ||
+            naturalSort(a.importKind ?? 'value', b.importKind ?? 'value');
+
         if (options.importOrderSortByLength === 'asc')
-            return (
-                aLength - bLength || naturalSort(a.source.value, b.source.value)
-            );
+            return aLength - bLength || sourceDiff;
 
         if (options.importOrderSortByLength === 'desc')
-            return (
-                bLength - aLength || naturalSort(a.source.value, b.source.value)
-            );
+            return bLength - aLength || sourceDiff;
 
-        return naturalSort(a.source.value, b.source.value);
+        return sourceDiff;
     });
 };
 
