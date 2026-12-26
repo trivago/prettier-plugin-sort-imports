@@ -89,6 +89,12 @@ const options: SupportOptions = {
         default: false,
         description: 'Should specifiers be sorted?',
     },
+    importOrderSortExports: {
+        type: 'boolean',
+        category: 'Global',
+        default: false,
+        description: 'Should re-exports be sorted too?',
+    },
     importOrderSortByLength: {
         type: 'choice',
         category: 'Global',

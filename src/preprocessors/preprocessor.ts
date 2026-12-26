@@ -9,6 +9,7 @@ import { getExperimentalParserPlugins } from '../utils/get-experimental-parser-p
 import { getSortedNodes } from '../utils/get-sorted-nodes.js';
 import { isSortImportsIgnored } from '../utils/is-sort-imports-ignored.js';
 import { shouldSkipFile } from '../utils/should-skip-file.js';
+import { sortExports } from '../utils/sort-exports.js';
 
 /**
  * The parser plugin lists to try, in order. A value the user set is the only
@@ -74,7 +75,10 @@ const parse = (code: string, pluginLists: string[][]) => {
  */
 const IMPORT_DECLARATION_START = /\bimport(?:\s*["'{*/]|\s+[^\s(.])/;
 
-export function preprocessor(code: string, options: PrettierOptions) {
+/** Matches where `export { a }` or `export * from 'a'` can start. */
+const EXPORT_LIST_START = /\bexport(?:\s+type)?\s*[{*]/;
+
+const sortImports = (code: string, options: PrettierOptions) => {
     const {
         importOrderParserPlugins,
         importOrder,
@@ -85,14 +89,7 @@ export function preprocessor(code: string, options: PrettierOptions) {
         importOrderSortByLength,
         importOrderSideEffects,
         importOrderImportAttributesKeyword,
-        importOrderExclude,
-        filepath,
     } = options;
-
-    // Check if the file should be skipped
-    if (filepath && shouldSkipFile(filepath, importOrderExclude || [])) {
-        return code;
-    }
 
     // Without an import declaration there is nothing to sort and no reason to
     // parse the code.
@@ -126,4 +123,26 @@ export function preprocessor(code: string, options: PrettierOptions) {
     return getCodeFromAst(allImports, code, injectIdx, {
         importOrderImportAttributesKeyword,
     });
+};
+
+export function preprocessor(code: string, options: PrettierOptions) {
+    const {
+        importOrderExclude,
+        importOrderParserPlugins,
+        importOrderSortExports,
+        filepath,
+    } = options;
+
+    // Check if the file should be skipped
+    if (filepath && shouldSkipFile(filepath, importOrderExclude || [])) {
+        return code;
+    }
+
+    const sorted = sortImports(code, options);
+    if (!importOrderSortExports || !EXPORT_LIST_START.test(sorted))
+        return sorted;
+
+    // the positions in the first AST are wrong once the imports have moved
+    const ast = parse(sorted, getParserPluginLists(importOrderParserPlugins));
+    return sortExports(sorted, ast, options);
 }

@@ -157,6 +157,42 @@ will ONLY add newlines at those locations and at the end of the imports.
 
 A boolean value to enable or disable sorting of the specifiers in an import declarations.
 
+#### `importOrderSortExports`
+
+**type**: `boolean`
+
+**default value:** `false`
+
+A boolean value to enable or disable sorting of re-exports. They are sorted by `importOrder` and
+`importOrderCaseInsensitive`. The names in `export { b, a }` are sorted if `importOrderSortSpecifiers` is enabled too,
+unless there is a comment between them. The other options don't apply to exports.
+
+```ts
+// Components
+export { Card, Button } from './components';
+export * from './Alert';
+
+// Hooks
+export * from './useTheme';
+```
+
+becomes, with `importOrderSortSpecifiers` enabled too:
+
+```ts
+// Components
+export * from './Alert';
+export { Button, Card } from './components';
+
+// Hooks
+export * from './useTheme';
+```
+
+Exports stay in their block: they don't move past an empty line or other code. A comment at the top of a block stays
+there, other comments move with their export.
+
+Sorting re-exports changes the order in which the modules are loaded. This can matter if they import each other or have
+side effects. Ember files (`.gjs`, `.gts`) are not supported.
+
 #### `importOrderGroupNamespaceSpecifiers`
 
 **type**: `boolean`
