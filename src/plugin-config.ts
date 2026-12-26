@@ -38,6 +38,15 @@ export interface PluginConfig {
     importOrderSortSpecifiers?: boolean;
 
     /**
+     * A boolean value to enable or disable sorting of re-exports, such as `export { a } from './a'` and `export * from './b'`.
+     * They are sorted by `importOrder`, in blocks that end at an empty line or at other code.
+     * With `importOrderSortSpecifiers`, the names in `export { b, a }` are sorted too.
+     *
+     * @default false
+     */
+    importOrderSortExports?: boolean;
+
+    /**
      * A boolean value to enable or disable sorting the namespace specifiers to the top of the import group.
      *
      * @default false
