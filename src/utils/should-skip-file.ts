@@ -27,7 +27,18 @@ export function shouldSkipFile(
             return minimatch(filename, normalizedPattern, { matchBase: true });
         }
 
-        // Otherwise match against full path
-        return minimatch(normalizedPath, normalizedPattern);
+        // Otherwise match against the full path. Prettier passes an absolute
+        // path, so a relative pattern such as "src/generated/**" may also
+        // start below any directory.
+        const relativePattern = normalizedPattern.replace(/^\.\//, '');
+        const segments = normalizedPath.split('/');
+        return (
+            minimatch(normalizedPath, normalizedPattern) ||
+            segments.some((_, index) =>
+                minimatch(segments.slice(index).join('/'), relativePattern, {
+                    nonegate: true,
+                }),
+            )
+        );
     });
 }

@@ -66,4 +66,25 @@ describe('shouldSkipFile', () => {
             false,
         );
     });
+
+    it('should match a relative pattern against an absolute path', () => {
+        const patterns = ['src/generated/**', './lib/*.js'];
+        const inProject = (file: string) => `/home/me/.work/project/${file}`;
+        expect(
+            shouldSkipFile(inProject('src/generated/api.ts'), patterns),
+        ).toBe(true);
+        expect(shouldSkipFile(inProject('lib/index.js'), patterns)).toBe(true);
+        expect(shouldSkipFile(inProject('src/api.ts'), patterns)).toBe(false);
+        expect(
+            shouldSkipFile(inProject('my-src/generated/api.ts'), patterns),
+        ).toBe(false);
+        expect(
+            shouldSkipFile(inProject('src/api.ts'), ['!src/generated/**']),
+        ).toBe(true);
+        expect(
+            shouldSkipFile(inProject('src/api.ts'), [
+                '!/home/me/.work/project/src/**',
+            ]),
+        ).toBe(false);
+    });
 });
